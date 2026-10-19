@@ -7615,7 +7615,15 @@ async function adminUpdateProduct(table, id, updates) {
       body: JSON.stringify({ table, updates })
     });
     const body = await res.json().catch(() => ({}));
-    if (!res.ok) { console.warn('adminUpdateProduct failed:', body.error); return null; }
+    if (!res.ok) {
+      console.warn('adminUpdateProduct failed:', body.error);
+      // 🔗 backend ปฏิเสธเพราะรหัส POSPOS ซ้ำ (409) — แจ้งให้เห็นชัดๆ แทนที่จะเงียบ (ปรับสต็อกจะไม่ถูกบันทึก)
+      // มักเกิดเมื่อข้อมูลสินค้าที่แอดมินโหลดค้างไว้เก่ากว่าในฐานข้อมูล (หน้าร้านเพิ่งเปลี่ยนรหัส) → รีโหลดแล้วทำใหม่
+      if (body.code === 'POS_CODE_DUPLICATE') {
+        toast('⛔ ' + (body.error || 'รหัส POSPOS ซ้ำ') + ' — ข้อมูลสินค้าในหน้านี้อาจเก่า ลองรีโหลดหน้าแล้วทำรายการใหม่', 'error', 9000);
+      }
+      return null;
+    }
     return body.product;
   } catch (e) { console.warn('adminUpdateProduct failed:', e.message); return null; }
 }
