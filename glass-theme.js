@@ -393,8 +393,49 @@
     apply();
   }
 
+  /* 👤 การ์ดผู้ใช้ท้ายเมนู — อ่านชื่อ/ตำแหน่งจาก #auth-user-name ของแอปเดิม (ไม่แก้โค้ดเดิม ปุ่มเดิมยังเรียก openUsersModal()/authLogout() เหมือนเดิม) */
+  var UC_IC = {
+    add: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>',
+    out: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>',
+    crown: '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
+    key: '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg>'
+  };
+  function gxUserCard() {
+    var chip = document.getElementById('auth-user-chip'), nameEl = document.getElementById('auth-user-name');
+    if (!chip || !nameEl) return;
+    if (!chip.__gxUC) {
+      chip.__gxUC = true;
+      chip.classList.add('gx-uc');
+      var av = document.createElement('span'); av.className = 'gx-uc-av'; av.setAttribute('aria-hidden', 'true');
+      var info = document.createElement('span'); info.className = 'gx-uc-info';
+      info.innerHTML = '<b class="gx-uc-name"></b><span class="gx-uc-role"></span>';
+      chip.insertBefore(info, nameEl); chip.insertBefore(av, info);
+      var ub = document.getElementById('auth-users-btn');
+      if (ub) { ub.innerHTML = UC_IC.add + '<span class="gx-uc-lbl">ผู้ใช้</span>'; ub.classList.add('gx-uc-btn'); ub.setAttribute('aria-label', 'จัดการผู้ใช้และสิทธิ์'); }
+      var lo = chip.querySelector('button[onclick^="authLogout"]');
+      if (lo) { lo.innerHTML = UC_IC.out + '<span class="gx-uc-lbl">ออกจากระบบ</span><span class="gx-uc-lbl-s">ออก</span>'; lo.classList.add('gx-uc-btn', 'gx-uc-out'); lo.setAttribute('aria-label', 'ออกจากระบบ'); }
+      new MutationObserver(function () { gxUserCard(); }).observe(nameEl, { childList: true, characterData: true, subtree: true });
+    }
+    var raw = (nameEl.textContent || '').replace(/\s+/g, ' ').trim();
+    if (raw === chip.__gxRaw) return;
+    chip.__gxRaw = raw;
+    var t = raw.replace(/^[^฀-๿a-zA-Z0-9]+/, ''), name = t, role = '', kind = 'staff';
+    var m = t.match(/^Master Key\s*\((.+)\)$/i);
+    if (m) { name = 'Master Key'; role = m[1]; kind = 'master'; }
+    else { var i = t.lastIndexOf(' · '); if (i > 0) { name = t.slice(0, i); role = t.slice(i + 3); } }
+    if (!m) kind = /เจ้าของ/.test(role) ? 'owner' : /ผู้จัดการ/.test(role) ? 'manager' : 'staff';
+    var ch = Array.from(name.replace(/[เแโใไ\s]/g, ''))[0] || '?';
+    chip.setAttribute('data-kind', kind);
+    chip.title = name + (role ? ' · ' + role : '');
+    chip.querySelector('.gx-uc-av').textContent = ch.toUpperCase();
+    chip.querySelector('.gx-uc-name').textContent = name || '—';
+    chip.querySelector('.gx-uc-role').innerHTML = (kind === 'master' ? UC_IC.key : kind === 'owner' ? UC_IC.crown : '') + '<span></span>';
+    chip.querySelector('.gx-uc-role span').textContent = role || 'ผู้ใช้งาน';
+  }
+
   function init() {
     buildStudio();
+    try { gxUserCard(); } catch (e) { console.warn('gx usercard', e); }
     var slot = document.querySelector('[data-gx-slot]') || document.querySelector('header .hdr-right');
     if (slot) {
       themeBtn = makeHdrBtn('', 'มืด/สว่าง', function () { window.gxTheme.toggle(); });

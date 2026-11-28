@@ -452,3 +452,92 @@ html[data-theme="dark"] .gx-code{background:rgba(255,255,255,.06)}
   header .refresh-btn{padding:7px 10px !important; font-size:12px !important}
   .live-label:not(.gx-live){display:none !important}
 }
+
+/* ═════════════ 👤 การ์ดผู้ใช้ท้ายเมนู (อวาตาร์ + ชื่อ + ตำแหน่ง + ปุ่มไอคอน) ═════════════ */
+#auth-user-chip.gx-uc{
+  --uc-tx:var(--text); --uc-sub:var(--text-3); --uc-btn:var(--glass-bg-strong); --uc-brd:var(--b-a18);
+  gap:10px !important; padding:8px 8px 8px 8px !important; border-radius:16px !important;
+  background:linear-gradient(135deg, var(--b-a10), transparent 70%), var(--glass-bg) !important;
+  border:1px solid var(--uc-brd) !important; color:var(--uc-tx) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 8px 22px -14px var(--b-a50) !important;
+  min-width:0; max-width:100%; box-sizing:border-box; font-size:12px !important; position:relative;
+}
+#auth-user-chip.gx-uc #auth-user-name{display:none !important}
+#auth-user-chip.gx-uc .gx-uc-av{
+  position:relative; flex:0 0 36px; width:36px; height:36px; border-radius:12px; display:grid; place-items:center;
+  background:var(--b-grad); color:#fff !important; font:800 15px 'Prompt','IBM Plex Sans Thai',sans-serif;
+  box-shadow:0 6px 14px -6px var(--b-a50), inset 0 1px 0 rgba(255,255,255,.35);
+}
+#auth-user-chip.gx-uc .gx-uc-av::after{ /* จุดออนไลน์ */
+  content:''; position:absolute; right:-3px; bottom:-3px; width:11px; height:11px; border-radius:50%;
+  background:#22C55E; border:2px solid var(--glass-bg-strong); box-shadow:0 0 0 0 rgba(34,197,94,.55); animation:gxUcPulse 2.4s infinite;
+}
+@keyframes gxUcPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+#auth-user-chip.gx-uc .gx-uc-info{display:flex; flex-direction:column; min-width:0; flex:1 1 auto; line-height:1.25}
+#auth-user-chip.gx-uc .gx-uc-name{font:700 13px 'IBM Plex Sans Thai','Sarabun',sans-serif; color:var(--uc-tx) !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#auth-user-chip.gx-uc .gx-uc-role{display:inline-flex; align-items:center; gap:4px; align-self:flex-start; margin-top:3px; max-width:100%;
+  font-size:10.5px; font-weight:700; padding:1px 8px; border-radius:999px; background:var(--b-a10); color:var(--b) !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#auth-user-chip.gx-uc .gx-uc-role *{color:inherit !important}
+#auth-user-chip.gx-uc[data-kind="owner"] .gx-uc-role, #auth-user-chip.gx-uc[data-kind="master"] .gx-uc-role{background:rgba(234,179,8,.16); color:#B45309 !important}
+html[data-theme="dark"] #auth-user-chip.gx-uc[data-kind="owner"] .gx-uc-role, html[data-theme="dark"] #auth-user-chip.gx-uc[data-kind="master"] .gx-uc-role{color:#FCD34D !important}
+#auth-user-chip.gx-uc .gx-uc-btn{
+  flex:0 0 auto; height:32px; min-width:32px; padding:0 8px !important; border-radius:10px !important; gap:5px;
+  align-items:center; justify-content:center; cursor:pointer;
+  background:var(--uc-btn) !important; border:1px solid var(--border2) !important; color:var(--text-2) !important;
+  font:700 12px 'IBM Plex Sans Thai','Sarabun',sans-serif !important; white-space:nowrap; transition:transform .15s, background .2s, color .2s, border-color .2s;
+}
+#auth-user-chip.gx-uc .gx-uc-btn *{color:inherit !important}
+#auth-user-chip.gx-uc .gx-uc-out{display:inline-flex}
+#auth-user-chip.gx-uc #auth-users-btn:not([style*="display: none"]):not([style*="display:none"]){display:inline-flex !important}
+#auth-user-chip.gx-uc .gx-uc-btn:hover{color:var(--b) !important; border-color:var(--b-a50) !important; transform:translateY(-1px)}
+#auth-user-chip.gx-uc .gx-uc-out:hover{background:var(--b-grad) !important; color:#fff !important; border-color:transparent !important; box-shadow:0 6px 14px -6px var(--b-a50)}
+#auth-user-chip.gx-uc .gx-uc-out:hover svg{transform:translateX(2px)}
+#auth-user-chip.gx-uc .gx-uc-btn svg{flex:0 0 auto; display:block; transition:transform .2s}
+#auth-user-chip.gx-uc .gx-uc-btn:active{transform:scale(.94)}
+#auth-user-chip.gx-uc .gx-uc-btn:focus-visible{outline:2px solid var(--b); outline-offset:2px}
+/* เมนูด้านข้างแบบมืด (Dark Wine ทุกขนาดจอ / ลุคทางการเฉพาะเดสก์ท็อป) — ตัวอักษรขาว */
+html[data-side="C"] #auth-user-chip.gx-uc{
+  --uc-tx:#fff; --uc-btn:rgba(255,255,255,.07);
+  background:linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03)) !important; border-color:rgba(255,255,255,.1) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.08) !important}
+html[data-side="C"] #auth-user-chip.gx-uc .gx-uc-btn{border-color:rgba(255,255,255,.12) !important; color:rgba(255,255,255,.78) !important}
+html[data-side="C"] #auth-user-chip.gx-uc .gx-uc-role{background:rgba(255,255,255,.1); color:rgba(255,255,255,.85) !important}
+html[data-side="C"] #auth-user-chip.gx-uc[data-kind="owner"] .gx-uc-role, html[data-side="C"] #auth-user-chip.gx-uc[data-kind="master"] .gx-uc-role{background:rgba(234,179,8,.18); color:#FCD34D !important}
+html[data-side="C"] #auth-user-chip.gx-uc .gx-uc-btn:hover{color:#fff !important; border-color:rgba(255,255,255,.3) !important}
+html[data-side="C"] #auth-user-chip.gx-uc .gx-uc-av::after{border-color:#2a0d14}
+@media(min-width:901px){
+  html[data-look="formal"] #auth-user-chip.gx-uc{
+  --uc-tx:#fff; --uc-btn:rgba(255,255,255,.07);
+  background:linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03)) !important; border-color:rgba(255,255,255,.1) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.08) !important}
+  html[data-look="formal"] #auth-user-chip.gx-uc .gx-uc-btn{border-color:rgba(255,255,255,.12) !important; color:rgba(255,255,255,.78) !important}
+  html[data-look="formal"] #auth-user-chip.gx-uc .gx-uc-role{background:rgba(255,255,255,.1); color:rgba(255,255,255,.85) !important}
+  html[data-look="formal"] #auth-user-chip.gx-uc[data-kind="owner"] .gx-uc-role, html[data-look="formal"] #auth-user-chip.gx-uc[data-kind="master"] .gx-uc-role{background:rgba(234,179,8,.18); color:#FCD34D !important}
+  html[data-look="formal"] #auth-user-chip.gx-uc .gx-uc-btn:hover{color:#fff !important; border-color:rgba(255,255,255,.3) !important}
+  html[data-look="formal"] #auth-user-chip.gx-uc .gx-uc-av::after{border-color:#2a0d14}
+}
+#auth-user-chip.gx-uc .gx-uc-lbl{display:none}
+@media(min-width:901px){
+  /* แถบเมนูด้านข้าง: แถวบน = อวาตาร์ + ชื่อ, แถวล่าง = ปุ่ม 'ผู้ใช้' + 'ออกจากระบบ' */
+  .admin-nav #auth-user-chip.gx-uc{margin:8px 0 2px !important; width:auto !important; align-self:stretch; flex-wrap:wrap; row-gap:8px !important}
+  .admin-nav #auth-user-chip.gx-uc .gx-uc-info{flex:1 1 calc(100% - 50px)}
+  .admin-nav #auth-user-chip.gx-uc .gx-uc-btn{flex:0 0 auto}
+  .admin-nav #auth-user-chip.gx-uc .gx-uc-out{flex:1 1 0; min-width:0}
+  .admin-nav #auth-user-chip.gx-uc .gx-uc-lbl{display:inline}
+  .admin-nav #auth-user-chip.gx-uc .gx-uc-lbl-s{display:none}
+  html[data-side="E"] .admin-nav #auth-user-chip.gx-uc{flex-wrap:nowrap}
+  html[data-side="E"] .admin-nav #auth-user-chip.gx-uc .gx-uc-info{flex:1 1 auto}
+  html[data-side="E"] .admin-nav #auth-user-chip.gx-uc .gx-uc-btn{flex:0 0 auto; min-width:32px}
+  html[data-side="E"] .admin-nav #auth-user-chip.gx-uc .gx-uc-lbl{display:none}
+  html[data-side="E"] .admin-nav #auth-user-chip.gx-uc .gx-uc-lbl-s{display:inline}
+  html[data-side="E"] .admin-nav #auth-user-chip.gx-uc{width:auto; max-width:300px; margin:0 4px !important; align-self:center; padding:5px !important}
+  html[data-side="E"] #auth-user-chip.gx-uc .gx-uc-av{flex-basis:30px; width:30px; height:30px; font-size:13px}
+  /* Icon Rail: ตอนหุบ เหลือแค่อวาตาร์ */
+  html[data-side="B"] .admin-nav:not(:hover) #auth-user-chip.gx-uc:not([style*="display: none"]):not([style*="display:none"]){display:flex !important; justify-content:center; background:transparent !important; border-color:transparent !important; box-shadow:none !important; padding:6px 0 !important}
+  html[data-side="B"] .admin-nav:not(:hover) #auth-user-chip.gx-uc :is(.gx-uc-info, .gx-uc-btn){display:none !important}
+}
+@media(max-width:900px){
+  #auth-user-chip.gx-uc{flex:0 0 auto; padding:5px !important; gap:7px !important}
+  #auth-user-chip.gx-uc .gx-uc-av{flex-basis:30px; width:30px; height:30px; font-size:13px; border-radius:10px}
+  #auth-user-chip.gx-uc .gx-uc-info{max-width:130px}
+  #auth-user-chip.gx-uc .gx-uc-btn{height:30px; min-width:30px}
+}
+@media (prefers-reduced-motion: reduce){ #auth-user-chip.gx-uc .gx-uc-av::after{animation:none} }
