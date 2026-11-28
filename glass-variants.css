@@ -1,0 +1,656 @@
+/* ═══════════════════════════════════════════════════════════════════
+   🎛️ GLASS VARIANTS — ตัวเลือกดีไซน์ทีละส่วน (อย่างละ 3 แบบ)
+   ทุกแบบยังเป็นกระจก + โทนแดง เลือกได้จาก design-gallery.html
+     data-badge   ป้ายสถานะ        A Soft Dot   · B Solid Glow  · C Outline Tag
+     data-icons   ไอคอน            A Line       · B Duotone     · C Emoji (เดิม)
+     data-chart   กราฟทุกหน้า       A Glow Area  · B Neon        · C Clean
+     data-table   รายการออเดอร์/ลูกค้า A Glass Table · B Card Grid · C Compact
+     data-tabs    แท็บ/ปุ่มช่วงเวลา   A Segmented  · B Underline   · C Chips
+     data-gauge   เกจสถานะระบบ     A Tick Arc   · B Ring        · C Bar
+     data-log     Log ระบบ          A Glass Card · B Timeline    · C Terminal
+   (selector เขียนแบบ [data-x="?"] เพื่อให้ใช้ได้ทั้งบน <html> ในแอปจริง และบนกล่องตัวอย่างในแกลเลอรี)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ───────────────────────── ไอคอน (เพิ่มโดย glass-variants.js) ───────────────────────── */
+.gx-ic{display:inline-flex; align-items:center; justify-content:center; vertical-align:-.18em; line-height:1; flex-shrink:0}
+.gx-ic svg{width:1.15em; height:1.15em; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.gx-ic .gx-emo{display:none}
+[data-icons="B"] .gx-ic svg{fill:currentColor; fill-opacity:.18; stroke-width:2}
+[data-icons="B"] .icon-btn .gx-ic, [data-icons="B"] .pro-kpi-icon .gx-ic, [data-icons="B"] .gx-tchip i .gx-ic, [data-icons="B"] .stat-ico .gx-ic{
+  padding:3px; border-radius:7px; background:color-mix(in srgb, currentColor 12%, transparent)}
+[data-icons="C"] .gx-ic svg{display:none}
+[data-icons="C"] .gx-ic .gx-emo{display:inline}
+.pro-kpi-icon .gx-ic svg, .stat-ico .gx-ic svg, .gx-tchip i .gx-ic svg{width:20px; height:20px}
+.pro-kpi-icon, .stat-ico, .gx-tchip i{color:var(--b)}
+.exec-card-title .gx-ic, .exec-section-title .gx-ic{color:var(--b); margin-right:2px}
+.load-btn .gx-ic, .btn-primary .gx-ic, .btn-secondary .gx-ic, .exec-fab-item .gx-ic, .act-btn .gx-ic{margin-right:2px}
+/* สีไอคอนปุ่มในแถวตาราง (แทน inline style สีพาสเทลเดิม) */
+[data-icons="A"] .row-actions .icon-btn, [data-icons="B"] .row-actions .icon-btn{background:var(--surface2) !important; color:var(--text-2) !important; border:1px solid var(--border) !important}
+[data-icons="A"] .row-actions .icon-btn:hover, [data-icons="B"] .row-actions .icon-btn:hover{color:var(--b) !important; border-color:var(--b-a30) !important; background:var(--b-a10) !important}
+[data-icons="A"] .row-actions .icon-btn.danger:hover, [data-icons="B"] .row-actions .icon-btn.danger:hover{color:#fff !important; background:var(--b) !important}
+
+/* ───────────────────────── ป้ายสถานะ ───────────────────────── */
+.gx-pill .gx-ic, .status-picker-btn .sp-emoji{display:inline-flex}
+/* A · Soft Dot — พื้นจาง จุดสี ไม่มีไอคอน */
+[data-badge="A"] .status-picker-btn, [data-badge="A"] .gx-pill{
+  background:color-mix(in srgb, var(--st, var(--b)) 13%, transparent) !important; color:var(--st, var(--b)) !important;
+  border:1px solid color-mix(in srgb, var(--st, var(--b)) 28%, transparent) !important; border-radius:999px !important; box-shadow:none !important}
+[data-badge="A"] .status-picker-btn .sp-emoji, [data-badge="A"] .gx-pill .gx-ic{display:none !important}
+[data-badge="A"] .status-picker-btn::before{content:''; width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); margin-right:2px}
+/* B · Solid Glow — ทึบไล่สี ตัวขาว มีแสง */
+[data-badge="B"] .status-picker-btn, [data-badge="B"] .gx-pill{
+  background:linear-gradient(135deg, color-mix(in oklab, var(--st, var(--b)) 85%, white), color-mix(in oklab, var(--st, var(--b)) 85%, black)) !important;
+  color:#fff !important; border:1px solid rgba(255,255,255,.25) !important; border-radius:999px !important;
+  box-shadow:0 6px 16px -8px var(--st, var(--b)), inset 0 1px 0 rgba(255,255,255,.3) !important}
+[data-badge="B"] .gx-pill::before{display:none}
+[data-badge="B"] .status-picker-btn .sp-chev{color:rgba(255,255,255,.8)}
+/* C · Outline Tag — ขอบสี ไอคอนในกล่อง ตัวอักษรเข้ม */
+[data-badge="C"] .status-picker-btn, [data-badge="C"] .gx-pill{
+  background:var(--glass-bg-strong) !important; color:var(--text) !important; border:1.5px solid color-mix(in srgb, var(--st, var(--b)) 55%, transparent) !important;
+  border-radius:8px !important; padding-left:3px !important; box-shadow:none !important}
+[data-badge="C"] .gx-pill::before{content:''; width:18px; height:18px; border-radius:5px; background:color-mix(in srgb, var(--st, var(--b)) 18%, transparent); box-shadow:inset 0 0 0 4.5px var(--glass-bg-strong), inset 0 0 0 9px var(--st, var(--b))}
+[data-badge="C"] .gx-pill:has(.gx-ic)::before{display:none}
+[data-badge="C"] .status-picker-btn .sp-emoji, [data-badge="C"] .gx-pill .gx-ic{
+  width:20px; height:20px; border-radius:5px; background:color-mix(in srgb, var(--st, var(--b)) 16%, transparent); color:var(--st, var(--b)); align-items:center; justify-content:center; font-size:11px}
+.gx-pill{display:inline-flex; align-items:center; gap:6px; padding:4px 11px; font-size:12px; font-weight:700; white-space:nowrap}
+[data-badge="C"] .gx-pill{padding:3px 10px 3px 3px}
+
+/* ───────────────────────── รายการออเดอร์ / ลูกค้า ───────────────────────── */
+/* A · Glass Table — แถบสีสถานะซ้าย + ไล่สีจาง */
+[data-table="A"] .pro-table-wrap tbody tr td:first-child{box-shadow:inset 4px 0 0 var(--st, transparent)}
+[data-table="A"] .pro-table-wrap tbody tr:has(.status-picker-btn), [data-table="A"] .pro-table-wrap tbody tr.gx-row{
+  background:linear-gradient(90deg, color-mix(in srgb, var(--st, transparent) 9%, transparent), transparent 40%) !important}
+[data-table="A"] .pro-table-wrap tbody tr:hover td{background:var(--b-a10) !important}
+
+/* B · Card Grid — แต่ละรายการเป็นการ์ดกระจก (หัวคอลัมน์มาจาก data-label) */
+[data-table="B"] .pro-table-wrap{overflow:visible !important; padding:14px !important}
+[data-table="B"] .pro-table-wrap table{display:block; min-width:0 !important}
+[data-table="B"] .pro-table-wrap thead{display:none}
+[data-table="B"] .pro-table-wrap tbody{display:grid !important; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px}
+[data-table="B"] .pro-table-wrap tbody tr{
+  display:flex !important; flex-direction:column; position:relative; overflow:hidden;
+  background:var(--glass-bg-strong) !important; border:1px solid var(--glass-brd); border-radius:16px;
+  box-shadow:var(--glass-hi), 0 10px 26px -18px rgba(40,5,15,.45); padding:6px 0 8px;
+  transition:transform .3s cubic-bezier(.3,1.4,.5,1), box-shadow .3s}
+[data-table="B"] .pro-table-wrap tbody tr::before{content:''; position:absolute; left:0; right:0; top:0; height:4px; background:linear-gradient(90deg, var(--st, var(--b)), transparent)}
+[data-table="B"] .pro-table-wrap tbody tr:hover{transform:translateY(-4px); box-shadow:var(--glass-hi), 0 20px 36px -18px var(--st, var(--b))}
+[data-table="B"] .pro-table-wrap tbody td{display:flex !important; justify-content:space-between; align-items:center; gap:12px;
+  padding:7px 16px !important; border:none !important; background:transparent !important; text-align:right !important; min-width:0 !important; box-shadow:none !important; opacity:1 !important}
+[data-table="B"] .pro-table-wrap tbody td::before{content:attr(data-label); font-size:11px; font-weight:600; color:var(--text-3); text-align:left; flex-shrink:0}
+[data-table="B"] .pro-table-wrap tbody td:first-child{padding-top:12px !important; font-size:14px}
+[data-table="B"] .pro-table-wrap tbody td:first-child::before{display:none}
+[data-table="B"] .pro-table-wrap tbody td:last-child{border-top:1px solid var(--border) !important; margin-top:4px; padding-top:10px !important; justify-content:flex-end}
+[data-table="B"] .pro-table-wrap tbody td:last-child::before{margin-right:auto}
+[data-table="B"] .items-list{max-width:190px; text-align:right}
+[data-table="B"] .gx-namecell{justify-content:flex-end}
+[data-table="B"] .pro-table-wrap tbody tr.empty-row{grid-column:1/-1}
+[data-table="B"] .pro-table-wrap tbody tr.empty-row td{justify-content:center}
+[data-table="B"] .pro-table-wrap tbody tr.empty-row td::before{display:none}
+
+/* C · Compact — แถวแน่น แถวสลับสี จุดสีสถานะ */
+[data-table="C"] .pro-table-wrap td{padding:8px 14px !important; font-size:12.5px !important}
+[data-table="C"] .pro-table-wrap th{padding:8px 14px !important}
+[data-table="C"] .pro-table-wrap tbody tr:nth-child(even) td{background:var(--surface2) !important}
+[data-table="C"] .pro-table-wrap tbody tr td:first-child{position:relative; padding-left:26px !important}
+[data-table="C"] .pro-table-wrap tbody tr td:first-child::before{content:''; position:absolute; left:11px; top:50%; width:8px; height:8px; margin-top:-4px; border-radius:50%; background:var(--st, transparent); box-shadow:0 0 8px var(--st, transparent)}
+[data-table="C"] .pro-table-wrap tbody tr:hover td{background:var(--b-a10) !important}
+[data-table="C"] .gx-ava{width:24px; height:24px; border-radius:7px; font-size:11px; margin-right:8px}
+[data-table="C"] .row-actions .icon-btn{width:26px !important; height:26px !important}
+
+/* ───────────────────────── แท็บ / ปุ่มช่วงเวลา ───────────────────────── */
+.gx-seg-host{display:flex; gap:4px}
+/* A · Segmented — แคปซูลกระจก (ค่าตั้งต้นจาก glass-theme.css) */
+/* B · Underline */
+[data-tabs="B"] .exec-period-switch, [data-tabs="B"] .period-selector, [data-tabs="B"] .gx-scope{
+  background:transparent !important; border:none !important; border-bottom:1px solid var(--border2) !important; border-radius:0 !important; padding:0 !important; gap:2px !important}
+[data-tabs="B"] .exec-period-btn, [data-tabs="B"] .period-btn, [data-tabs="B"] .gx-scope button{
+  background:transparent !important; border:none !important; border-radius:0 !important; box-shadow:none !important; color:var(--text-3) !important;
+  padding:8px 12px !important; position:relative}
+[data-tabs="B"] .exec-period-btn.active, [data-tabs="B"] .period-btn.active, [data-tabs="B"] .gx-scope button.on{color:var(--b) !important}
+[data-tabs="B"] .exec-period-btn.active::after, [data-tabs="B"] .period-btn.active::after, [data-tabs="B"] .gx-scope button.on::after{
+  content:''; position:absolute; left:8px; right:8px; bottom:-1px; height:3px; border-radius:3px 3px 0 0; background:var(--b-grad); box-shadow:0 -2px 10px var(--b-a50)}
+[data-tabs="B"] .gx-scope button.on b{background:var(--b) !important; color:#fff !important}
+/* C · Chips — ปุ่มแยกกัน ขอบบาง */
+[data-tabs="C"] .exec-period-switch, [data-tabs="C"] .period-selector, [data-tabs="C"] .gx-scope{
+  background:transparent !important; border:none !important; padding:0 !important; gap:6px !important}
+[data-tabs="C"] .exec-period-btn, [data-tabs="C"] .period-btn, [data-tabs="C"] .gx-scope button{
+  background:var(--glass-bg-strong) !important; border:1px solid var(--border2) !important; border-radius:999px !important; box-shadow:none !important; color:var(--text-2) !important}
+[data-tabs="C"] .exec-period-btn.active, [data-tabs="C"] .period-btn.active, [data-tabs="C"] .gx-scope button.on{
+  background:var(--b-a10) !important; border-color:var(--b) !important; color:var(--b) !important; box-shadow:0 0 0 3px var(--b-a10) !important}
+[data-tabs="C"] .gx-scope button.on b{background:var(--b) !important; color:#fff !important}
+[data-tabs="C"] .gx-status-tabs .fchip{border-radius:999px !important; border:1px solid var(--border2) !important; margin-bottom:10px; padding:7px 13px !important}
+[data-tabs="C"] .gx-status-tabs .fchip::after{display:none}
+[data-tabs="C"] .gx-status-tabs .fchip.active{border-color:var(--st, var(--b)) !important; box-shadow:0 0 0 3px color-mix(in srgb, var(--st, var(--b)) 15%, transparent) !important}
+[data-tabs="C"] .gx-status-tabs{border-bottom:none !important}
+/* B ใช้กับแท็บสถานะด้วย (ค่าเดิมเป็นเส้นใต้อยู่แล้ว) / A ทำให้แท็บสถานะเป็นแคปซูล */
+[data-tabs="A"] .gx-status-tabs .fchip{border-radius:10px !important; margin-bottom:8px; padding:8px 13px !important}
+[data-tabs="A"] .gx-status-tabs .fchip::after{display:none}
+[data-tabs="A"] .gx-status-tabs .fchip.active{background:var(--b-grad) !important; color:#fff !important; box-shadow:0 6px 16px -8px var(--b-a50) !important}
+[data-tabs="A"] .gx-status-tabs .fchip.active::before{background:#fff; box-shadow:none}
+[data-tabs="A"] .gx-status-tabs .fchip.active .gx-cnt{background:rgba(255,255,255,.25); color:#fff}
+[data-tabs="A"] .gx-status-tabs{border-bottom:none !important}
+
+/* ───────────────────────── เกจสถานะระบบ (SVG จาก glass-variants.js) ───────────────────────── */
+.gx-gauge{display:flex; flex-direction:column; align-items:center; gap:6px; padding:4px 0}
+.gx-gauge svg{width:100%; max-width:190px; height:auto; overflow:visible}
+.gx-gauge .gx-g-num{font-family:'IBM Plex Sans Thai','Prompt',sans-serif; font-weight:700; font-size:28px; color:var(--text); line-height:1}
+.gx-gauge .gx-g-num small{font-size:14px; color:var(--text-3); font-weight:600}
+.gx-gauge .gx-g-lbl{display:flex; justify-content:space-between; width:100%; max-width:190px; font-size:10.5px; color:var(--text-4)}
+.gx-gauge .gx-g-track{stroke:var(--border2)}
+.gx-g-bar{width:100%; max-width:220px; display:grid; grid-template-columns:repeat(20,1fr); gap:3px}
+.gx-g-bar i{height:12px; border-radius:3px; background:var(--border2)}
+.gx-g-bar i.on{background:var(--gc); box-shadow:0 0 8px color-mix(in srgb, var(--gc) 60%, transparent)}
+.gx-gauge.bar .gx-g-num{font-size:34px; align-self:flex-start}
+.pro-svc-card{border-top:none !important; position:relative; overflow:hidden}
+.pro-svc-card::before{content:''; position:absolute; left:0; right:0; top:0; height:3px; background:var(--b-grad)}
+.pro-svc-title{color:var(--text) !important}
+
+/* ───────────────────────── Log ระบบ ───────────────────────── */
+.pro-log-badge{border-radius:999px !important; display:inline-flex; align-items:center; gap:4px}
+/* A · Glass Card (ค่าตั้งต้น) */
+[data-log="A"] .pro-log-entry{border-left-width:4px !important}
+/* B · Timeline — เส้นเวลาแนวตั้ง จุดสีตามประเภท */
+[data-log="B"] .pro-log-entry{position:relative; margin-left:26px !important; border-left:1px solid var(--glass-brd) !important; overflow:visible}
+[data-log="B"] .pro-log-entry::before{content:''; position:absolute; left:-21px; top:16px; width:12px; height:12px; border-radius:50%;
+  background:var(--b); box-shadow:0 0 0 4px var(--b-a18), 0 0 12px var(--b-a50); z-index:1}
+[data-log="B"] .pro-log-entry::after{content:''; position:absolute; left:-16px; top:0; bottom:-10px; width:2px; background:linear-gradient(var(--b-a30), var(--border))}
+[data-log="B"] .pro-log-entry:last-child::after{bottom:50%}
+[data-log="B"] .pro-log-entry + .pro-log-entry{margin-top:10px !important}
+[data-log="B"] .pro-log-time{font-weight:700; color:var(--b) !important}
+/* C · Terminal — โทนคอนโซล ตัวอักษร mono อ่านไว */
+[data-log="C"] .pro-log-section{background:linear-gradient(180deg, rgba(18,12,14,.94), rgba(28,14,18,.94)) !important; border-color:rgba(255,255,255,.08) !important; color:#E8E2E4}
+[data-log="C"] .pro-log-section-title{color:#FF8A9A !important}
+[data-log="C"] .pro-log-entry{background:transparent !important; border:none !important; border-left:2px solid var(--b) !important; border-radius:0 !important; box-shadow:none !important;
+  font-family:ui-monospace,'Cascadia Code',Consolas,monospace !important; padding:6px 12px !important; margin-top:2px !important}
+[data-log="C"] .pro-log-entry:hover{background:rgba(255,255,255,.04) !important}
+[data-log="C"] .pro-log-msg{color:#E8E2E4 !important; font-size:12px !important}
+[data-log="C"] .pro-log-scope{color:#7DD3FC !important; font-size:11.5px !important}
+[data-log="C"] .pro-log-time{color:#86EFAC !important; font-size:11px !important}
+[data-log="C"] .pro-log-extra{color:#9CA3AF !important}
+[data-log="C"] .pro-log-badge{border-radius:3px !important; font-size:10px !important; padding:1px 6px !important}
+[data-log="C"] .pro-session-row{background:rgba(255,255,255,.04) !important; border-color:rgba(255,255,255,.08) !important; color:#E8E2E4; font-family:ui-monospace,Consolas,monospace}
+[data-log="C"] .pro-session-name{color:#fff !important}
+[data-log="C"] .pro-session-meta{color:#9CA3AF !important}
+[data-log="C"] .pro-log-section .pro-mini-btn{background:rgba(255,255,255,.06) !important; color:#FF8A9A !important; border-color:rgba(255,255,255,.12) !important}
+
+/* ───────────────────────── แก้บั๊กที่เห็นในภาพ: dark mode ───────────────────────── */
+html[data-theme="dark"] [style*="background:#e3f2fd"], html[data-theme="dark"] [style*="background:#eaf4fd"]{background:rgba(59,130,246,.14) !important}
+html[data-theme="dark"] [style*="background:#e8f5e9"], html[data-theme="dark"] [style*="background:#f0fdf4"], html[data-theme="dark"] [style*="background:#ECFAF5"]{background:rgba(34,197,94,.14) !important}
+html[data-theme="dark"] [style*="background:#f3e5f5"], html[data-theme="dark"] [style*="background:#e8eaf6"]{background:rgba(139,92,246,.14) !important}
+html[data-theme="dark"] [style*="background:#fff5f5"]{background:var(--b-a10) !important}
+html[data-theme="dark"] .exec-donut-legend-item{color:var(--text-2)}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   ➕ ตัวเลือกเพิ่ม (รอบ 2)
+     data-table  D Kanban · E List Feed · F Ledger
+     data-tabs   D Neon Outline · E iOS Segmented · F Folder Tabs
+     data-log    D Chat Bubble · E Compact Rows · F Severity Tint
+     data-badge  D Icon Block   data-icons D Solid Tiles   data-gauge D Liquid
+     (กราฟ D Sunset · E Lollipop · F Step วาดใน glass-variants.js)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── ป้ายสถานะ D · Icon Block ── */
+[data-badge="D"] .status-picker-btn, [data-badge="D"] .gx-pill{
+  background:color-mix(in srgb, var(--st, var(--b)) 11%, transparent) !important; color:var(--st, var(--b)) !important;
+  border:none !important; border-radius:7px !important; padding:3px 10px 3px 3px !important; box-shadow:none !important; font-weight:700 !important}
+[data-badge="D"] .status-picker-btn .sp-emoji, [data-badge="D"] .gx-pill .gx-ic{
+  width:22px; height:22px; border-radius:5px; background:var(--st, var(--b)); color:#fff; align-items:center; justify-content:center; font-size:11px;
+  box-shadow:0 4px 10px -4px var(--st, var(--b))}
+[data-badge="D"] .gx-pill::before{content:''; width:22px; height:22px; border-radius:5px; background:var(--st, var(--b)); box-shadow:inset 0 0 0 8px var(--st, var(--b)), inset 0 0 0 11px #fff}
+[data-badge="D"] .gx-pill:has(.gx-ic)::before{display:none}
+
+/* ── ไอคอน D · Solid Tiles — ไอคอนขาวบนกล่องแดง ── */
+[data-icons="D"] .row-actions .icon-btn{background:var(--b-grad) !important; color:#fff !important; border:none !important; box-shadow:0 6px 14px -8px var(--b) !important}
+[data-icons="D"] .row-actions .icon-btn.danger{background:#3A3036 !important}
+[data-icons="D"] .pro-kpi-icon, [data-icons="D"] .stat-ico, [data-icons="D"] .gx-tchip i{background:var(--b-grad) !important; color:#fff !important; box-shadow:0 8px 18px -10px var(--b) !important}
+[data-icons="D"] .exec-card-title .gx-ic, [data-icons="D"] .exec-section-title .gx-ic, [data-icons="D"] .pro-svc-title .gx-ic, [data-icons="D"] .pro-log-section-title .gx-ic{
+  background:var(--b-grad); color:#fff; padding:4px; border-radius:7px}
+[data-icons="D"] .gx-ic svg{stroke-width:2.1}
+
+/* ── รายการ D · Kanban (คอลัมน์ตามสถานะ) ── */
+[data-table="D"] .pro-table-wrap{overflow-x:auto !important; padding:14px !important}
+[data-table="D"] .pro-table-wrap table{display:block; min-width:0 !important}
+[data-table="D"] .pro-table-wrap thead{display:none}
+[data-table="D"] .pro-table-wrap tbody{display:grid !important; grid-template-columns:repeat(5, minmax(230px, 1fr)); grid-auto-flow:row dense; gap:10px; align-items:start; min-width:1180px}
+[data-table="D"] .pro-table-wrap tbody:not(:has(.status-picker-btn, .gx-kb-h)){grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); min-width:0}
+[data-table="D"] tbody tr:has([data-status="pending"]), [data-table="D"] tbody tr.gx-st-pending, [data-table="D"] .gx-kb-h[data-k="pending"]{grid-column:1}
+[data-table="D"] tbody tr:has([data-status="confirmed"]), [data-table="D"] tbody tr:has([data-status="sent"]), [data-table="D"] tbody tr.gx-st-confirmed, [data-table="D"] .gx-kb-h[data-k="confirmed"]{grid-column:2}
+[data-table="D"] tbody tr:has([data-status="shipped"]), [data-table="D"] tbody tr.gx-st-shipped, [data-table="D"] .gx-kb-h[data-k="shipped"]{grid-column:3}
+[data-table="D"] tbody tr:has([data-status="done"]), [data-table="D"] tbody tr.gx-st-done, [data-table="D"] .gx-kb-h[data-k="done"]{grid-column:4}
+[data-table="D"] tbody tr:has([data-status="cancelled"]), [data-table="D"] tbody tr.gx-st-cancelled, [data-table="D"] .gx-kb-h[data-k="cancelled"]{grid-column:5}
+[data-table="D"] .gx-kb-h{display:flex !important; align-items:center; gap:8px; padding:10px 12px; border-radius:12px; font-weight:800; font-size:13px; color:var(--text);
+  background:color-mix(in srgb, var(--st) 12%, var(--glass-bg-strong)); border-top:3px solid var(--st); grid-row:1}
+[data-table="D"] .gx-kb-h::before{content:''; width:9px; height:9px; border-radius:50%; background:var(--st); box-shadow:0 0 8px var(--st)}
+[data-table="D"] .gx-kb-h b{margin-left:auto; font-size:11px; padding:1px 8px; border-radius:999px; background:var(--st); color:#fff}
+[data-table="D"] .pro-table-wrap tbody tr:not(.gx-kb-h){
+  display:flex !important; flex-direction:column; background:var(--glass-bg-strong) !important; border:1px solid var(--glass-brd);
+  border-left:3px solid var(--st, var(--b)); border-radius:12px; padding:4px 0 6px; box-shadow:0 8px 20px -16px rgba(40,5,15,.5);
+  transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+[data-table="D"] .pro-table-wrap tbody tr:not(.gx-kb-h):hover{transform:translateY(-3px)}
+[data-table="D"] .pro-table-wrap tbody td{display:flex !important; justify-content:space-between; gap:10px; align-items:center; padding:5px 12px !important; border:none !important;
+  background:transparent !important; font-size:12px !important; text-align:right !important; min-width:0 !important; box-shadow:none !important; opacity:1 !important}
+[data-table="D"] .pro-table-wrap tbody td::before{content:attr(data-label); font-size:10.5px; font-weight:600; color:var(--text-3); text-align:left}
+[data-table="D"] .pro-table-wrap tbody td:first-child::before{display:none}
+[data-table="D"] .pro-table-wrap tbody td:first-child{font-size:13px !important; padding-top:8px !important}
+[data-table="D"] .pro-table-wrap tbody td:has(.status-picker-btn){display:none !important}
+[data-table="D"] #page-1 .orders-card td:nth-child(3), [data-table="D"] #page-1 .orders-card td:nth-child(4){display:none !important}
+[data-table="D"] .pro-table-wrap tbody td:last-child{border-top:1px solid var(--border) !important; margin-top:3px; padding-top:7px !important; justify-content:flex-end}
+[data-table="D"] .pro-table-wrap tbody td:last-child::before{margin-right:auto}
+[data-table="D"] .items-list{max-width:150px; text-align:right}
+[data-table="D"] .row-actions{flex-wrap:wrap !important; justify-content:flex-end}
+[data-table="D"] .row-actions .icon-btn{width:26px !important; height:26px !important}
+[data-table="D"] .gx-ava{width:24px; height:24px; font-size:11px; border-radius:7px; margin-right:6px}
+[data-table="D"] .gx-namecell{justify-content:flex-end}
+[data-table="D"] tbody tr.empty-row{grid-column:1/-1}
+.gx-kb-h{display:none}
+
+/* ── รายการ E · List Feed (แถวเป็นแคปซูลเรียงลง ไม่มีหัวตาราง) ── */
+[data-table="E"] .pro-table-wrap{padding:12px !important; overflow:visible !important}
+[data-table="E"] .pro-table-wrap table{display:block; min-width:0 !important}
+[data-table="E"] .pro-table-wrap thead{display:none}
+[data-table="E"] .pro-table-wrap tbody{display:flex !important; flex-direction:column; gap:8px}
+[data-table="E"] .pro-table-wrap tbody tr{display:flex !important; flex-wrap:wrap; align-items:center; gap:6px 18px; padding:11px 16px 11px 20px;
+  background:var(--glass-bg-strong) !important; border:1px solid var(--glass-brd); border-radius:16px; position:relative; overflow:hidden;
+  box-shadow:inset 4px 0 0 var(--st, var(--b-a30)); transition:transform .2s, box-shadow .2s}
+[data-table="E"] .pro-table-wrap tbody tr:hover{transform:translateX(4px); box-shadow:inset 4px 0 0 var(--st, var(--b)), 0 10px 24px -16px var(--st, var(--b))}
+[data-table="E"] .pro-table-wrap tbody td{display:block; padding:0 !important; border:none !important; background:transparent !important; min-width:0 !important; box-shadow:none !important; opacity:1 !important}
+[data-table="E"] .pro-table-wrap tbody td:has(.gx-namecell){flex:1 1 220px}
+[data-table="E"] .pro-table-wrap tbody td:last-child{margin-left:auto}
+[data-table="E"] .pro-table-wrap tbody td:first-child{min-width:84px !important}
+[data-table="E"] .items-list{max-width:280px}
+[data-table="E"] #page-1 .orders-card td:nth-child(3), [data-table="E"] #page-1 .orders-card td:nth-child(4){display:none}
+
+/* ── รายการ F · Ledger (ตารางเส้นครบ หัวตารางแดงเข้ม เลขแถว) ── */
+[data-table="F"] .pro-table-wrap table{border-collapse:collapse !important}
+[data-table="F"] .pro-table-wrap th{background:var(--b-700) !important; color:#fff !important; border:1px solid rgba(255,255,255,.14) !important;
+  text-transform:uppercase; letter-spacing:.8px; font-size:10.5px !important; position:sticky; top:0; z-index:2}
+[data-table="F"] .pro-table-wrap td{border:1px solid var(--border2) !important; padding:9px 12px !important; font-variant-numeric:tabular-nums}
+[data-table="F"] .pro-table-wrap tbody tr:nth-child(even) td{background:var(--surface2) !important}
+[data-table="F"] .pro-table-wrap tbody tr:hover td{background:color-mix(in srgb, var(--st, var(--b)) 9%, transparent) !important}
+[data-table="F"] .pro-table-wrap tbody{counter-reset:gxrow}
+[data-table="F"] .pro-table-wrap tbody tr{counter-increment:gxrow}
+[data-table="F"] .pro-table-wrap tbody tr:not(.empty-row) td:first-child::before{content:counter(gxrow); display:inline-block; min-width:22px; margin-right:8px; color:var(--text-4); font-size:11px; font-family:ui-monospace,Consolas,monospace}
+[data-table="F"] .pro-table-wrap tbody tr td:first-child{box-shadow:inset 3px 0 0 var(--st, transparent)}
+[data-table="F"] .pro-table-wrap td strong{font-family:ui-monospace,Consolas,monospace}
+[data-table="F"] .gx-ava{border-radius:4px; width:24px; height:24px; font-size:11px}
+
+/* ── แท็บ D · Neon Outline ── */
+[data-tabs="D"] .exec-period-switch, [data-tabs="D"] .period-selector, [data-tabs="D"] .gx-scope{background:transparent !important; border:none !important; padding:0 !important; gap:6px !important}
+[data-tabs="D"] .exec-period-btn, [data-tabs="D"] .period-btn, [data-tabs="D"] .gx-scope button, [data-tabs="D"] .gx-status-tabs .fchip{
+  background:transparent !important; border:1px solid var(--border2) !important; border-radius:10px !important; color:var(--text-3) !important; box-shadow:none !important}
+[data-tabs="D"] .exec-period-btn.active, [data-tabs="D"] .period-btn.active, [data-tabs="D"] .gx-scope button.on, [data-tabs="D"] .gx-status-tabs .fchip.active{
+  background:color-mix(in srgb, var(--st, var(--b)) 10%, transparent) !important; color:var(--st, var(--b)) !important; border-color:var(--st, var(--b)) !important;
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--st, var(--b)) 15%, transparent), 0 0 20px -2px color-mix(in srgb, var(--st, var(--b)) 55%, transparent), inset 0 0 12px -4px var(--st, var(--b)) !important;
+  text-shadow:0 0 12px color-mix(in srgb, var(--st, var(--b)) 60%, transparent)}
+[data-tabs="D"] .gx-status-tabs{border-bottom:none !important; gap:6px !important}
+[data-tabs="D"] .gx-status-tabs .fchip{margin-bottom:10px; padding:7px 12px !important}
+[data-tabs="D"] .gx-status-tabs .fchip::after{display:none}
+[data-tabs="D"] .gx-scope button.on b{background:var(--b) !important; color:#fff !important}
+
+/* ── แท็บ E · iOS Segmented ── */
+[data-tabs="E"] .exec-period-switch, [data-tabs="E"] .period-selector, [data-tabs="E"] .gx-scope, [data-tabs="E"] .gx-status-tabs{
+  background:rgba(118,118,128,.14) !important; border:none !important; border-radius:11px !important; padding:3px !important; gap:2px !important; box-shadow:none !important; display:inline-flex !important; width:auto}
+[data-tabs="E"] .gx-status-tabs{margin:12px 14px 0 !important; max-width:calc(100% - 28px)}
+[data-tabs="E"] .exec-period-btn, [data-tabs="E"] .period-btn, [data-tabs="E"] .gx-scope button, [data-tabs="E"] .gx-status-tabs .fchip{
+  background:transparent !important; border:none !important; border-radius:8px !important; color:var(--text-2) !important; box-shadow:none !important; padding:6px 13px !important; font-weight:600 !important}
+[data-tabs="E"] .exec-period-btn.active, [data-tabs="E"] .period-btn.active, [data-tabs="E"] .gx-scope button.on, [data-tabs="E"] .gx-status-tabs .fchip.active{
+  background:#fff !important; color:var(--text) !important; box-shadow:0 3px 8px rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.06) !important}
+html[data-theme="dark"][data-tabs="E"] .exec-period-btn.active, html[data-theme="dark"][data-tabs="E"] .period-btn.active,
+html[data-theme="dark"][data-tabs="E"] .gx-scope button.on, html[data-theme="dark"][data-tabs="E"] .gx-status-tabs .fchip.active,
+html[data-theme="dark"] [data-tabs="E"] .exec-period-btn.active, html[data-theme="dark"] [data-tabs="E"] .gx-scope button.on,
+html[data-theme="dark"] [data-tabs="E"] .gx-status-tabs .fchip.active{background:#3A3A3E !important; color:#fff !important}
+[data-tabs="E"] .gx-status-tabs .fchip::after{display:none}
+[data-tabs="E"] .gx-status-tabs .fchip.active .gx-cnt, [data-tabs="E"] .gx-scope button.on b{background:var(--b) !important; color:#fff !important}
+
+/* ── แท็บ F · Folder Tabs ── */
+[data-tabs="F"] .exec-period-switch, [data-tabs="F"] .period-selector, [data-tabs="F"] .gx-scope{
+  background:transparent !important; border:none !important; border-bottom:2px solid var(--b) !important; border-radius:0 !important; padding:0 !important; gap:3px !important}
+[data-tabs="F"] .exec-period-btn, [data-tabs="F"] .period-btn, [data-tabs="F"] .gx-scope button, [data-tabs="F"] .gx-status-tabs .fchip{
+  background:var(--surface2) !important; border:1px solid var(--border) !important; border-bottom:none !important; border-radius:10px 10px 0 0 !important;
+  color:var(--text-3) !important; box-shadow:none !important; padding:7px 14px !important}
+[data-tabs="F"] .exec-period-btn.active, [data-tabs="F"] .period-btn.active, [data-tabs="F"] .gx-scope button.on{
+  background:var(--b-grad) !important; color:#fff !important; border-color:transparent !important; box-shadow:0 -6px 14px -8px var(--b-a50) !important}
+[data-tabs="F"] .gx-status-tabs{border-bottom:2px solid var(--b) !important; gap:3px !important; padding-bottom:0 !important}
+[data-tabs="F"] .gx-status-tabs .fchip::after{display:none}
+[data-tabs="F"] .gx-status-tabs .fchip.active{background:var(--st, var(--b)) !important; color:#fff !important; border-color:transparent !important}
+[data-tabs="F"] .gx-status-tabs .fchip.active::before{background:#fff; box-shadow:none}
+[data-tabs="F"] .gx-status-tabs .fchip.active .gx-cnt, [data-tabs="F"] .gx-scope button.on b{background:rgba(255,255,255,.25) !important; color:#fff !important}
+
+/* ── Log: สีตามประเภท (--lc มาจาก JS) ── */
+[data-log="B"] .pro-log-entry::before{background:var(--lc, var(--b)); box-shadow:0 0 0 4px color-mix(in srgb, var(--lc, var(--b)) 20%, transparent), 0 0 12px var(--lc, var(--b))}
+
+/* ── Log D · Chat Bubble ── */
+[data-log="D"] .pro-log-entry{position:relative; margin-left:44px !important; border:none !important; border-radius:4px 18px 18px 18px !important;
+  background:color-mix(in srgb, var(--lc, var(--b)) 8%, var(--glass-bg-strong)) !important; box-shadow:0 8px 20px -16px rgba(40,5,15,.5) !important; overflow:visible}
+[data-log="D"] .pro-log-entry::before{content:''; position:absolute; left:-42px; top:0; width:32px; height:32px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--lc, var(--b)) 60%, white), var(--lc, var(--b)));
+  box-shadow:0 6px 14px -6px var(--lc, var(--b)), inset 0 0 0 2px rgba(255,255,255,.35)}
+[data-log="D"] .pro-log-entry + .pro-log-entry{margin-top:12px !important}
+[data-log="D"] .pro-log-msg{font-size:13px}
+
+/* ── Log E · Compact Rows (บรรทัดเดียว อ่านเร็ว) ── */
+[data-log="E"] .pro-log-entry{display:flex !important; flex-wrap:wrap; align-items:center; gap:3px 10px; padding:7px 10px !important; margin:0 !important;
+  background:transparent !important; border:none !important; border-bottom:1px solid var(--row-border) !important; border-radius:0 !important; box-shadow:none !important}
+[data-log="E"] .pro-log-entry:hover{background:var(--b-a10) !important}
+[data-log="E"] .pro-log-entry > div:first-child{display:contents !important}
+[data-log="E"] .pro-log-badge{order:1; min-width:78px; justify-content:center}
+[data-log="E"] .pro-log-scope{order:2; min-width:90px}
+[data-log="E"] .pro-log-msg{order:3; flex:1 1 240px; margin:0 !important; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+[data-log="E"] .pro-log-time{order:4; margin-left:auto; font-size:11px}
+[data-log="E"] .pro-log-extra{order:5; flex-basis:100%; padding-left:88px; margin:0 !important}
+
+/* ── Log F · Severity Tint (การ์ดพื้นสีตามความรุนแรง) ── */
+[data-log="F"] .pro-log-entry{background:linear-gradient(100deg, color-mix(in srgb, var(--lc, var(--b)) 16%, var(--glass-bg-strong)), var(--glass-bg-strong) 70%) !important;
+  border:1px solid color-mix(in srgb, var(--lc, var(--b)) 30%, transparent) !important; border-left:6px solid var(--lc, var(--b)) !important; border-radius:14px !important;
+  box-shadow:0 10px 24px -18px var(--lc, var(--b)) !important; padding:12px 14px !important}
+[data-log="F"] .pro-log-badge{font-size:11px !important; padding:3px 11px !important; box-shadow:0 4px 12px -4px var(--lc, var(--b))}
+[data-log="F"] .pro-log-msg{font-weight:600; color:var(--text) !important}
+
+/* ── เกจ D · Liquid (วงกลมน้ำ) ── */
+.gx-gauge.liquid .gx-g-num{margin-top:-104px; margin-bottom:62px; position:relative; z-index:1; text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.gx-gauge.liquid .gx-wave{animation:gx-wave 3.2s linear infinite}
+@keyframes gx-wave{from{transform:translateX(0)}to{transform:translateX(-80px)}}
+
+[data-table="D"] .gx-kb-h td{display:flex !important; width:100%; padding:0 !important; justify-content:flex-start !important; font-size:13px !important; font-weight:800; color:var(--text) !important; gap:8px; align-items:center}
+[data-table="D"] .gx-kb-h td::before{display:none !important}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   🧾 การ์ดออเดอร์ / การ์ดลูกค้า (รอบ 3) — จัดวางเฉพาะตามคอลัมน์จริง
+   ออเดอร์ (หน้าหลัก): 1 ออเดอร์ · 2 ลูกค้า · 3 เซล · 4 โค้ด · 5 สินค้า · 6 ยอด · 7 ชำระ · 8 สถานะ · 9 เวลา · 10 จัดการ
+   ลูกค้า:             1 # · 2 ลูกค้า · 3 เบอร์ · 4 LINE · 5 ออเดอร์ · 6 ยอดรวม · 7 ครั้งสุดท้าย · 8 จัดการ
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── ออเดอร์: การ์ด (B Card Grid / D Kanban) ── */
+:is([data-table="B"], [data-table="D"]) .orders-card .pro-table-wrap tbody tr:not(.gx-kb-h):not(.empty-row){
+  display:grid !important; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  grid-template-areas:"id time" "cust cust" "items items" "pay total" "st st" "act act";
+  gap:8px 10px; padding:14px 14px 10px !important}
+:is([data-table="B"], [data-table="D"]) .orders-card .pro-table-wrap tbody tr:not(.gx-kb-h) td{
+  display:block !important; padding:0 !important; text-align:left !important; font-size:12.5px !important; min-width:0 !important}
+:is([data-table="B"], [data-table="D"]) .orders-card .pro-table-wrap tbody tr:not(.gx-kb-h) td::before{display:none !important}
+:is([data-table="B"], [data-table="D"]) .orders-card tbody tr td:nth-child(1){grid-area:id; font-size:13px !important}
+:is([data-table="B"], [data-table="D"]) .orders-card tbody tr td:nth-child(2){grid-area:cust; padding:8px 10px !important; border-radius:10px; background:var(--surface2) !important; line-height:1.45}
+:is([data-table="B"], [data-table="D"]) .orders-card tbody tr td:nth-child(3),
+:is([data-table="B"], [data-table="D"]) .orders-card tbody tr td:nth-child(4){display:none !important}
+:is([data-table="B"], [data-table="D"]) .orders-card tbody tr td:nth-child(5){grid-area:items; color:var(--text-2)}
+:is([data-table="B"], [data-table="D"]) .orders-card tbody tr td:nth-child(5) .items-list{max-width:none !important; text-align:left !important; -webkit-line-clamp:2}
+:is([data-table="B"], [data-table="D"]) .orders-card tbody tr td:nth-child(6){grid-area:total; text-align:right !important; font-size:18px !important}
+:is([data-table="B"], [data-table="D"]) .orders-card tbody tr td:nth-child(6) strong{font-family:'IBM Plex Sans Thai',sans-serif; font-weight:800; color:var(--text)}
+:is([data-table="B"], [data-table="D"]) .orders-card tbody tr td:nth-child(7){grid-area:pay}
+:is([data-table="B"], [data-table="D"]) .orders-card tbody tr td:nth-child(8){grid-area:st}
+:is([data-table="B"], [data-table="D"]) .orders-card tbody tr td:nth-child(9){grid-area:time; text-align:right !important; font-size:11px !important; color:var(--text-3) !important}
+:is([data-table="B"], [data-table="D"]) .orders-card tbody tr td:nth-child(10){grid-area:act; border-top:1px solid var(--border) !important; padding-top:9px !important; margin-top:2px}
+:is([data-table="B"], [data-table="D"]) .orders-card .row-actions{justify-content:flex-start !important; flex-wrap:wrap !important}
+:is([data-table="B"], [data-table="D"]) .orders-card .status-picker-btn{width:100%; justify-content:center}
+[data-table="B"] .orders-card .pro-table-wrap tbody{grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)) !important}
+/* Kanban: สถานะดูจากคอลัมน์อยู่แล้ว + ออเดอร์ที่จบแล้วย่อเหลือการ์ดเล็ก */
+[data-table="D"] .orders-card .pro-table-wrap tbody tr:not(.gx-kb-h) td:nth-child(8){display:none !important}
+[data-table="D"] .orders-card .pro-table-wrap tbody{grid-template-columns:repeat(5, minmax(240px, 1fr)) !important}
+[data-table="D"] .orders-card tbody tr:is(:has([data-status="done"]), :has([data-status="cancelled"]), .gx-st-done, .gx-st-cancelled):not(.gx-kb-h){
+  grid-template-areas:"id total" "cust cust" !important; padding:10px 12px !important; opacity:.92}
+[data-table="D"] .orders-card .pro-table-wrap tbody tr:is(:has([data-status="done"]), :has([data-status="cancelled"]), .gx-st-done, .gx-st-cancelled):not(.gx-kb-h) td:is(:nth-child(5), :nth-child(7), :nth-child(9), :nth-child(10)){display:none !important}
+[data-table="D"] .orders-card .pro-table-wrap tbody tr:is(:has([data-status="done"]), :has([data-status="cancelled"]), .gx-st-done, .gx-st-cancelled):not(.gx-kb-h) td:nth-child(6){font-size:14px !important}
+[data-table="D"] .orders-card .pro-table-wrap tbody tr:is(:has([data-status="done"]), :has([data-status="cancelled"]), .gx-st-done, .gx-st-cancelled):not(.gx-kb-h) td:nth-child(2){padding:0 !important; background:transparent !important; font-size:12px !important}
+[data-table="D"] .orders-card tbody tr:is(:has([data-status="done"]), :has([data-status="cancelled"]), .gx-st-done, .gx-st-cancelled) td:nth-child(2) br{display:none}
+
+/* ── ลูกค้า: การ์ด (B / D) ── */
+:is([data-table="B"], [data-table="D"]) .customer-card .pro-table-wrap tbody tr:not(.empty-row){
+  display:grid !important; grid-template-columns:1fr 1fr; align-items:center;
+  grid-template-areas:"num last" "name name" "phone line" "cnt total" "act act";
+  gap:8px 12px; padding:14px !important}
+:is([data-table="B"], [data-table="D"]) .customer-card .pro-table-wrap tbody td{display:block !important; padding:0 !important; text-align:left !important; min-width:0 !important; font-size:12.5px !important}
+:is([data-table="B"], [data-table="D"]) .customer-card .pro-table-wrap tbody td::before{display:none !important}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(1){grid-area:num; color:var(--text-4) !important; font-size:11px !important}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(1)::after{content:' · ลูกค้า'}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(2){grid-area:name; font-size:14px !important}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(2) .gx-ava{width:42px; height:42px; border-radius:14px; font-size:16px}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(2) .gx-namecell{justify-content:flex-start !important}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(3){grid-area:phone; color:var(--text-2) !important}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(3)::before{content:'📞 ' !important; display:inline !important}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(4){grid-area:line; text-align:right !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(5),
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(6){padding:8px 10px !important; border-radius:10px; background:var(--surface2) !important}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(5){grid-area:cnt; font-size:16px !important; text-align:left !important}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(6){grid-area:total; font-size:16px !important; text-align:right !important}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(5)::after{content:' ออเดอร์'; font-size:11px; color:var(--text-3); font-weight:600}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(6)::before{content:'ยอดสะสม' !important; display:block !important; font-size:10.5px; color:var(--text-3); font-weight:600}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(7){grid-area:last; text-align:right !important; font-size:11px !important; color:var(--text-3) !important}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(8){grid-area:act; border-top:1px solid var(--border) !important; padding-top:10px !important}
+:is([data-table="B"], [data-table="D"]) .customer-card tbody td:nth-child(8) button{width:100%; padding:8px !important; border-radius:10px !important}
+:is([data-table="B"], [data-table="D"]) .customer-card .pro-table-wrap tbody tr::before{background:linear-gradient(90deg, hsl(var(--h,350) 70% 52%), transparent) !important}
+
+/* ── ออเดอร์: List Feed (E) — แถวเดียว คอลัมน์ตายตัว ── */
+[data-table="E"] .orders-card .pro-table-wrap tbody tr:not(.empty-row){flex-wrap:nowrap !important; gap:14px !important}
+[data-table="E"] .orders-card tbody tr td:nth-child(3), [data-table="E"] .orders-card tbody tr td:nth-child(4){display:none !important}
+[data-table="E"] .orders-card tbody tr td:nth-child(1){flex:0 0 150px; min-width:0 !important}
+[data-table="E"] .orders-card tbody tr td:nth-child(1) code{display:inline-block; max-width:150px; overflow:hidden; text-overflow:ellipsis; vertical-align:middle}
+[data-table="E"] .orders-card tbody tr td:nth-child(2){flex:0 1 210px; min-width:0 !important; line-height:1.4; font-size:12.5px}
+[data-table="E"] .orders-card tbody tr td:nth-child(5){flex:1 1 0; min-width:0 !important; font-size:12.5px; color:var(--text-2)}
+[data-table="E"] .orders-card tbody tr td:nth-child(5) .items-list{max-width:none; -webkit-line-clamp:1}
+[data-table="E"] .orders-card tbody tr td:nth-child(6){flex:0 0 80px; text-align:right; font-size:15px}
+[data-table="E"] .orders-card tbody tr td:nth-child(7){flex:0 0 auto}
+[data-table="E"] .orders-card tbody tr td:nth-child(8){flex:0 0 auto}
+[data-table="E"] .orders-card tbody tr td:nth-child(9){flex:0 0 92px; font-size:11px; color:var(--text-3)}
+[data-table="E"] .orders-card tbody tr td:nth-child(10){flex:0 0 auto; margin-left:0 !important}
+@media (max-width:1250px){
+  [data-table="E"] .orders-card .pro-table-wrap tbody tr:not(.empty-row){flex-wrap:wrap !important}
+  [data-table="E"] .orders-card tbody tr td:nth-child(5){flex-basis:100%}
+}
+/* ลูกค้า: List Feed */
+[data-table="E"] .customer-card tbody tr td:nth-child(1){flex:0 0 26px; color:var(--text-4); font-size:11px}
+[data-table="E"] .customer-card tbody tr td:nth-child(2){flex:1 1 220px}
+[data-table="E"] .customer-card tbody tr td:nth-child(6){font-size:15px; font-weight:800}
+
+/* ── ทั่วไป: การ์ด/ลิสต์ไม่มีคอลัมน์เซล-โค้ดใน Kanban ── */
+[data-table="D"] .customer-card .pro-table-wrap tbody{grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)) !important; min-width:0 !important}
+
+/* ═════════ 🇹🇭 กล่องอธิบาย Error ภาษาไทย ═════════ */
+.gx-log-hint{margin-top:10px; padding:10px 12px; border-radius:12px; font-size:12.5px; line-height:1.6; color:var(--text-2);
+  background:color-mix(in srgb, var(--hc, var(--b)) 7%, var(--glass-bg-strong)); border:1px dashed color-mix(in srgb, var(--hc, var(--b)) 40%, transparent);
+  font-family:'IBM Plex Sans Thai',sans-serif !important; flex-basis:100%; order:9}
+.gx-lh-top{display:flex; align-items:center; gap:8px; margin-bottom:4px}
+.gx-lh-lv{font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; color:#fff; background:var(--hc, var(--b))}
+.gx-lh-t{font-size:11px; font-weight:700; color:var(--text-3); letter-spacing:.3px}
+.gx-lh-row{display:flex; gap:8px; align-items:flex-start}
+.gx-lh-row i{font-style:normal; width:18px; flex-shrink:0; text-align:center}
+.gx-lh-row b{color:var(--text)}
+.gx-lh-row code{font-family:ui-monospace,Consolas,monospace; font-size:11.5px; background:var(--b-a10); color:var(--b); padding:0 5px; border-radius:5px}
+[data-log="C"] .gx-log-hint{background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.18); color:#D9D2D5}
+[data-log="C"] .gx-lh-row b{color:#fff} [data-log="C"] .gx-lh-t{color:#9CA3AF}
+[data-log="E"] .gx-log-hint{margin:4px 0 6px 0; padding:8px 10px}
+
+/* รหัสออเดอร์ยาว: ตัดด้วย … ไม่ให้ทับยอดเงิน */
+:is([data-table="B"], [data-table="D"]) .orders-card .pro-table-wrap tbody tr:not(.gx-kb-h) td:nth-child(1){overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+:is([data-table="B"], [data-table="D"]) .orders-card .pro-table-wrap tbody tr:not(.gx-kb-h) td:nth-child(1) code{display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis; vertical-align:middle}
+
+/* ═════════ 🧾 ป๊อปอัปรายการสินค้า: โทร + เปลี่ยนสถานะ ═════════ */
+.gx-tel{display:inline-flex; align-items:center; gap:5px; font-weight:800; color:var(--b) !important; text-decoration:none;
+  padding:3px 10px; border-radius:999px; background:var(--b-a10); border:1px solid var(--b-a18); transition:all .2s}
+.gx-tel:hover{background:var(--b); color:#fff !important; box-shadow:0 6px 14px -6px var(--b)}
+.gx-mini{margin-left:6px; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; border:1px solid var(--border2);
+  background:var(--glass-bg-strong); color:var(--text-2) !important; cursor:pointer; text-decoration:none; font-family:inherit}
+.gx-mini:hover{border-color:var(--b); color:var(--b) !important}
+.gx-ip-status{margin:12px 0 14px; padding:12px; border-radius:14px; background:var(--surface2); border:1px solid var(--border)}
+.gx-ip-st-h{font-weight:800; font-size:13px; color:var(--text); margin-bottom:8px}
+.gx-ip-st-h span{font-weight:500; font-size:11.5px; color:var(--text-3); margin-left:6px}
+.gx-ip-st-row{display:grid; grid-template-columns:repeat(5,1fr); gap:6px}
+@media(max-width:560px){.gx-ip-st-row{grid-template-columns:repeat(2,1fr)}}
+.gx-ip-st{display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 6px; border-radius:12px; cursor:pointer; font-family:inherit;
+  font-size:12px; font-weight:700; color:var(--st); background:color-mix(in srgb, var(--st) 8%, var(--glass-bg-strong));
+  border:1.5px solid color-mix(in srgb, var(--st) 25%, transparent); transition:transform .2s cubic-bezier(.3,1.6,.5,1), box-shadow .2s}
+.gx-ip-st:hover{transform:translateY(-2px); box-shadow:0 8px 18px -10px var(--st)}
+.gx-ip-st .gx-ip-ic{font-size:18px; line-height:1}
+.gx-ip-st .gx-ip-ic .gx-ic svg{width:20px; height:20px}
+.gx-ip-st.on{background:linear-gradient(135deg, color-mix(in oklab, var(--st) 85%, white), color-mix(in oklab, var(--st) 85%, black)); color:#fff; border-color:transparent;
+  box-shadow:0 8px 20px -10px var(--st); cursor:default}
+.gx-ip-st.busy{opacity:.55; pointer-events:none}
+.exec-donut-legend-item .gx-pct{margin-left:4px; font-size:11px; padding:1px 7px; border-radius:999px; background:var(--b-a10); color:var(--b)}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   ➕ ตัวเลือกเพิ่ม (รอบ 4) — G / H / I
+     ตาราง  G Hover Actions · H Status Bands · I Wide Cards
+     แท็บ   G Floating Pill · H Dot Indicator · I Gradient Ring
+     Log    G Log Table · H Two-Column Cards · I Time Rail
+     (กราฟ G Bold Area / Half Gauge · H Mono + Accent · I Minimal Thick — ใน JS)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── ตาราง G · Hover Actions — โล่ง สะอาด ปุ่มโผล่เมื่อชี้ ── */
+[data-table="G"] .pro-table-wrap th{background:transparent !important; border-bottom:1px solid var(--border2) !important; font-weight:600 !important}
+[data-table="G"] .pro-table-wrap td{padding-top:16px !important; padding-bottom:16px !important; border-bottom:1px solid var(--row-border) !important}
+[data-table="G"] .pro-table-wrap tbody tr{transition:background .2s}
+[data-table="G"] .pro-table-wrap tbody tr:hover td{background:color-mix(in srgb, var(--st, var(--b)) 6%, transparent) !important}
+[data-table="G"] .row-actions{opacity:0; transform:translateX(8px); transition:opacity .2s, transform .25s}
+[data-table="G"] .pro-table-wrap tbody tr:hover .row-actions{opacity:1; transform:none}
+@media (hover:none){[data-table="G"] .row-actions{opacity:1; transform:none}}
+[data-table="G"] .pro-table-wrap tbody tr td:first-child{position:relative}
+[data-table="G"] .pro-table-wrap tbody tr td:first-child::after{content:''; position:absolute; left:0; top:22%; bottom:22%; width:3px; border-radius:3px; background:var(--st, transparent); transform:scaleY(0); transition:transform .25s}
+[data-table="G"] .pro-table-wrap tbody tr:hover td:first-child::after{transform:scaleY(1)}
+
+/* ── ตาราง H · Status Bands — ทั้งแถวเป็นแถบสีตามสถานะ ── */
+[data-table="H"] .pro-table-wrap table{border-collapse:separate !important; border-spacing:0 4px !important}
+[data-table="H"] .pro-table-wrap th{background:transparent !important; border:none !important}
+[data-table="H"] .pro-table-wrap tbody tr td{background:color-mix(in srgb, var(--st, var(--text-4)) 11%, var(--glass-bg-strong)) !important; border:none !important}
+[data-table="H"] .pro-table-wrap tbody tr td:first-child{border-radius:12px 0 0 12px; box-shadow:inset 6px 0 0 var(--st, var(--border2))}
+[data-table="H"] .pro-table-wrap tbody tr td:last-child{border-radius:0 12px 12px 0}
+[data-table="H"] .pro-table-wrap tbody tr:hover td{background:color-mix(in srgb, var(--st, var(--b)) 20%, var(--glass-bg-strong)) !important}
+[data-table="H"] .pro-table-wrap{padding:0 10px 10px !important}
+
+/* ── ตาราง I · Wide Cards — การ์ดแนวนอน: ข้อมูลซ้าย · ยอด+สถานะขวา ── */
+[data-table="I"] .pro-table-wrap{padding:12px !important; overflow:visible !important}
+[data-table="I"] .pro-table-wrap table{display:block; min-width:0 !important}
+[data-table="I"] .pro-table-wrap thead{display:none}
+[data-table="I"] .pro-table-wrap tbody{display:grid !important; grid-template-columns:repeat(auto-fill, minmax(460px, 1fr)); gap:12px}
+@media(max-width:700px){[data-table="I"] .pro-table-wrap tbody{grid-template-columns:1fr}}
+[data-table="I"] .pro-table-wrap tbody tr:not(.empty-row){display:grid !important; position:relative; overflow:hidden;
+  background:var(--glass-bg-strong) !important; border:1px solid var(--glass-brd); border-radius:16px; padding:14px 16px 12px 20px !important;
+  box-shadow:inset 5px 0 0 var(--st, var(--b-a30)), 0 10px 24px -18px rgba(40,5,15,.5); gap:6px 14px; align-items:center;
+  transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+[data-table="I"] .pro-table-wrap tbody tr:hover{transform:translateY(-3px)}
+[data-table="I"] .pro-table-wrap tbody td{display:block !important; padding:0 !important; border:none !important; background:transparent !important; min-width:0 !important; text-align:left !important; box-shadow:none !important; opacity:1 !important}
+[data-table="I"] .pro-table-wrap tbody td::before{display:none !important}
+[data-table="I"] .orders-card tbody tr:not(.empty-row){grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"id total" "cust total" "items st" "pay time" "act act"}
+[data-table="I"] .orders-card tbody td:nth-child(1){grid-area:id; font-size:12px !important}
+[data-table="I"] .orders-card tbody td:nth-child(2){grid-area:cust; font-size:13px !important; line-height:1.4}
+[data-table="I"] .orders-card tbody td:nth-child(3), [data-table="I"] .orders-card tbody td:nth-child(4){display:none !important}
+[data-table="I"] .orders-card tbody td:nth-child(5){grid-area:items; color:var(--text-2); font-size:12px !important}
+[data-table="I"] .orders-card tbody td:nth-child(5) .items-list{max-width:none; -webkit-line-clamp:1}
+[data-table="I"] .orders-card tbody td:nth-child(6){grid-area:total; text-align:right !important; font-size:22px !important; align-self:start}
+[data-table="I"] .orders-card tbody td:nth-child(6) strong{font-weight:800; color:var(--text)}
+[data-table="I"] .orders-card tbody td:nth-child(7){grid-area:pay}
+[data-table="I"] .orders-card tbody td:nth-child(8){grid-area:st; justify-self:end}
+[data-table="I"] .orders-card tbody td:nth-child(9){grid-area:time; text-align:right !important; font-size:11px !important; color:var(--text-3) !important}
+[data-table="I"] .orders-card tbody td:nth-child(10){grid-area:act; border-top:1px solid var(--border) !important; padding-top:8px !important}
+[data-table="I"] .customer-card tbody tr:not(.empty-row){grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"name total" "phone cnt" "line last" "act act"}
+[data-table="I"] .customer-card tbody td:nth-child(1){display:none !important}
+[data-table="I"] .customer-card tbody td:nth-child(2){grid-area:name; font-size:14px !important}
+[data-table="I"] .customer-card tbody td:nth-child(3){grid-area:phone}
+[data-table="I"] .customer-card tbody td:nth-child(4){grid-area:line}
+[data-table="I"] .customer-card tbody td:nth-child(5){grid-area:cnt; text-align:right !important}
+[data-table="I"] .customer-card tbody td:nth-child(5)::after{content:' ออเดอร์'; font-size:11px; color:var(--text-3)}
+[data-table="I"] .customer-card tbody td:nth-child(6){grid-area:total; text-align:right !important; font-size:20px !important}
+[data-table="I"] .customer-card tbody td:nth-child(7){grid-area:last; text-align:right !important; font-size:11px !important; color:var(--text-3) !important}
+[data-table="I"] .customer-card tbody td:nth-child(8){grid-area:act; border-top:1px solid var(--border) !important; padding-top:8px !important}
+
+/* ── แท็บ G · Floating Pill ── */
+[data-tabs="G"] .exec-period-switch, [data-tabs="G"] .period-selector, [data-tabs="G"] .gx-scope{background:var(--b-a10) !important; border:none !important; border-radius:999px !important; padding:4px !important}
+[data-tabs="G"] .exec-period-btn, [data-tabs="G"] .period-btn, [data-tabs="G"] .gx-scope button{background:transparent !important; border:none !important; border-radius:999px !important; color:var(--text-3) !important; box-shadow:none !important; padding:7px 15px !important}
+[data-tabs="G"] .exec-period-btn.active, [data-tabs="G"] .period-btn.active, [data-tabs="G"] .gx-scope button.on{
+  background:var(--glass-bg-strong) !important; color:var(--b) !important; box-shadow:0 8px 18px -8px var(--b-a50), 0 1px 0 rgba(255,255,255,.8) inset !important; transform:translateY(-1px)}
+[data-tabs="G"] .gx-status-tabs{border-bottom:none !important; gap:6px !important}
+[data-tabs="G"] .gx-status-tabs .fchip{border-radius:999px !important; margin-bottom:10px; padding:7px 13px !important; background:var(--b-a10) !important}
+[data-tabs="G"] .gx-status-tabs .fchip::after{display:none}
+[data-tabs="G"] .gx-status-tabs .fchip.active{background:var(--glass-bg-strong) !important; color:var(--st, var(--b)) !important; box-shadow:0 8px 18px -8px var(--st, var(--b)) !important; transform:translateY(-1px)}
+[data-tabs="G"] .gx-scope button.on b{background:var(--b) !important; color:#fff !important}
+
+/* ── แท็บ H · Dot Indicator — ตัวอักษรล้วน จุดสีใต้แท็บที่เลือก ── */
+[data-tabs="H"] .exec-period-switch, [data-tabs="H"] .period-selector, [data-tabs="H"] .gx-scope{background:transparent !important; border:none !important; padding:0 !important; gap:4px !important}
+[data-tabs="H"] .exec-period-btn, [data-tabs="H"] .period-btn, [data-tabs="H"] .gx-scope button, [data-tabs="H"] .gx-status-tabs .fchip{
+  background:transparent !important; border:none !important; box-shadow:none !important; color:var(--text-4) !important; position:relative; padding:6px 10px 12px !important; font-weight:600 !important}
+[data-tabs="H"] .exec-period-btn.active, [data-tabs="H"] .period-btn.active, [data-tabs="H"] .gx-scope button.on, [data-tabs="H"] .gx-status-tabs .fchip.active{color:var(--text) !important; font-weight:800 !important; background:transparent !important}
+[data-tabs="H"] .exec-period-btn.active::after, [data-tabs="H"] .period-btn.active::after, [data-tabs="H"] .gx-scope button.on::after{
+  content:''; position:absolute; left:50%; bottom:2px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:var(--b); box-shadow:0 0 8px var(--b)}
+[data-tabs="H"] .gx-status-tabs .fchip::after{left:50% !important; right:auto !important; width:6px; height:6px !important; margin-left:-3px; border-radius:50% !important; bottom:2px !important; box-shadow:0 0 8px var(--st, var(--b))}
+[data-tabs="H"] .gx-status-tabs .fchip::before{display:none}
+[data-tabs="H"] .gx-status-tabs{border-bottom:none !important}
+
+/* ── แท็บ I · Gradient Ring — ขอบไล่สีรอบปุ่มที่เลือก ── */
+[data-tabs="I"] .exec-period-switch, [data-tabs="I"] .period-selector, [data-tabs="I"] .gx-scope{background:transparent !important; border:none !important; padding:0 !important; gap:6px !important}
+[data-tabs="I"] .exec-period-btn, [data-tabs="I"] .period-btn, [data-tabs="I"] .gx-scope button, [data-tabs="I"] .gx-status-tabs .fchip{
+  border:2px solid transparent !important; border-radius:12px !important; box-shadow:none !important; color:var(--text-3) !important;
+  background:linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)) padding-box, linear-gradient(var(--border2), var(--border2)) border-box !important}
+[data-tabs="I"] .exec-period-btn.active, [data-tabs="I"] .period-btn.active, [data-tabs="I"] .gx-scope button.on, [data-tabs="I"] .gx-status-tabs .fchip.active{
+  color:var(--text) !important; font-weight:800 !important;
+  background:linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)) padding-box, conic-gradient(from 180deg, var(--b), #F59E0B, var(--b-300), var(--b)) border-box !important;
+  box-shadow:0 8px 20px -10px var(--b-a50) !important}
+[data-tabs="I"] .gx-status-tabs{border-bottom:none !important; gap:6px !important}
+[data-tabs="I"] .gx-status-tabs .fchip{margin-bottom:10px; padding:7px 13px !important}
+[data-tabs="I"] .gx-status-tabs .fchip::after{display:none}
+[data-tabs="I"] .gx-scope button.on b{background:var(--b) !important; color:#fff !important}
+
+/* ── Log G · Log Table — คอลัมน์ตรง ๆ แหล่ง · ส่วน · ข้อความ · เวลา ── */
+[data-log="G"] .pro-log-entry{display:grid !important; grid-template-columns:110px 130px minmax(0,1fr) 150px; align-items:center; gap:4px 14px;
+  padding:9px 12px !important; margin:0 !important; border:none !important; border-bottom:1px solid var(--row-border) !important; border-radius:0 !important;
+  background:transparent !important; box-shadow:inset 3px 0 0 var(--lc, var(--b)) !important}
+[data-log="G"] .pro-log-entry:nth-child(even){background:var(--surface2) !important}
+[data-log="G"] .pro-log-entry > div:first-child{display:contents !important}
+[data-log="G"] .pro-log-badge{grid-column:1; justify-content:center}
+[data-log="G"] .pro-log-scope{grid-column:2; font-family:ui-monospace,Consolas,monospace; font-size:11.5px !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+[data-log="G"] .pro-log-msg{grid-column:3; grid-row:1; margin:0 !important; font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+[data-log="G"] .pro-log-time{grid-column:4; grid-row:1; margin:0 !important; text-align:right; font-size:11px; font-variant-numeric:tabular-nums}
+[data-log="G"] .pro-log-extra, [data-log="G"] .gx-log-hint{grid-column:1 / -1}
+@media(max-width:800px){[data-log="G"] .pro-log-entry{grid-template-columns:1fr 1fr} [data-log="G"] .pro-log-msg, [data-log="G"] .pro-log-time{grid-column:1 / -1; grid-row:auto; text-align:left}}
+
+/* ── Log H · Two-Column Cards ── */
+[data-log="H"] .pro-log-section > div:has(> .pro-log-entry), [data-log="H"] #errLogList{display:grid !important; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:12px; align-items:start}
+[data-log="H"] .pro-log-entry{margin:0 !important; border:1px solid var(--glass-brd) !important; border-top:4px solid var(--lc, var(--b)) !important; border-left:none !important;
+  border-radius:16px !important; background:var(--glass-bg-strong) !important; box-shadow:0 12px 26px -18px var(--lc, var(--b)) !important; padding:14px !important}
+[data-log="H"] .pro-log-msg{font-size:13.5px; font-weight:600; color:var(--text) !important; margin-top:8px !important}
+
+/* ── Log I · Time Rail — คอลัมน์เวลาซ้าย เส้นราง ข้อความขวา ── */
+[data-log="I"] .pro-log-entry{position:relative; margin:0 0 0 118px !important; padding:10px 14px !important; border:none !important;
+  border-left:2px solid var(--border2) !important; border-radius:0 12px 12px 0 !important; background:transparent !important; box-shadow:none !important; overflow:visible}
+[data-log="I"] .pro-log-entry:hover{background:var(--b-a10) !important}
+[data-log="I"] .pro-log-entry::before{content:''; position:absolute; left:-7px; top:15px; width:12px; height:12px; border-radius:4px; transform:rotate(45deg);
+  background:var(--lc, var(--b)); box-shadow:0 0 0 3px var(--glass-bg-strong), 0 0 10px var(--lc, var(--b))}
+[data-log="I"] .pro-log-time{position:absolute; left:-118px; top:11px; width:104px; text-align:right; margin:0 !important; font-weight:700; color:var(--text-2) !important; font-size:11px; line-height:1.35; white-space:normal}
+@media(max-width:600px){[data-log="I"] .pro-log-entry{margin-left:16px !important} [data-log="I"] .pro-log-time{position:static; width:auto; text-align:left}}
+
+
+/* ═══════════════ ➕ ตัวเลือกเพิ่ม (รอบ 5) — ป้าย E/F · ไอคอน E/F · เกจ E/F ═══════════════ */
+/* ป้าย E · Underline Text */
+[data-badge="E"] .status-picker-btn, [data-badge="E"] .gx-pill{background:transparent !important; border:none !important; border-radius:0 !important; box-shadow:inset 0 -2.5px 0 var(--st, var(--b)) !important;
+  color:var(--st, var(--b)) !important; padding:3px 2px !important; font-weight:800 !important}
+[data-badge="E"] .gx-pill::before{display:none}
+/* ป้าย F · Gradient Ring */
+[data-badge="F"] .status-picker-btn, [data-badge="F"] .gx-pill{border:2px solid transparent !important; border-radius:999px !important; color:var(--text) !important; box-shadow:0 4px 12px -6px var(--st, var(--b)) !important;
+  background:linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)) padding-box, linear-gradient(135deg, var(--st, var(--b)), color-mix(in oklab, var(--st, var(--b)) 40%, white)) border-box !important}
+[data-badge="F"] .gx-pill::before{background:var(--st, var(--b))}
+/* ไอคอน E · Circle Outline */
+[data-icons="E"] .row-actions .icon-btn{border-radius:50% !important; background:transparent !important; border:1.5px solid var(--border2) !important; color:var(--text-2) !important}
+[data-icons="E"] .row-actions .icon-btn:hover{border-color:var(--b) !important; color:var(--b) !important}
+[data-icons="E"] .pro-kpi-icon, [data-icons="E"] .stat-ico, [data-icons="E"] .gx-tchip i{border-radius:50% !important; background:transparent !important; box-shadow:inset 0 0 0 1.5px var(--b) !important; color:var(--b) !important}
+/* ไอคอน F · Glow */
+[data-icons="F"] .gx-ic svg{filter:drop-shadow(0 0 4px color-mix(in srgb, currentColor 70%, transparent))}
+[data-icons="F"] .row-actions .icon-btn{background:transparent !important; border:none !important; color:var(--b) !important}
+[data-icons="F"] .pro-kpi-icon, [data-icons="F"] .stat-ico, [data-icons="F"] .gx-tchip i{background:transparent !important; box-shadow:none !important; color:var(--b) !important}
+[data-icons="F"] .pro-kpi-icon .gx-ic svg, [data-icons="F"] .stat-ico .gx-ic svg{width:26px; height:26px}
+/* เกจ F · Thermometer */
+.gx-thermo{display:flex; align-items:center; gap:16px; padding:6px 0}
+.gx-thermo-bar{width:22px; height:120px; border-radius:999px; background:var(--border2); position:relative; overflow:hidden; box-shadow:inset 0 2px 4px rgba(0,0,0,.12)}
+.gx-thermo-bar i{position:absolute; left:0; right:0; bottom:0; border-radius:999px; background:linear-gradient(0deg, var(--gc), color-mix(in oklab, var(--gc) 55%, white)); box-shadow:0 0 12px var(--gc)}
+.gx-thermo-l{font-size:11.5px; color:var(--text-3); margin-top:4px}
+.gx-gauge.thermo .gx-g-num{font-size:36px}
+
+/* Log: จัดกลุ่มรายการซ้ำ + สถานะแก้แล้ว + ปุ่มคัดลอก */
+.pro-log-entry.gx-dup{display:none !important}
+.pro-log-entry.gx-dup.gx-dup-open{display:block !important; opacity:.75; transform:scale(.985)}
+.gx-lh-top{flex-wrap:wrap}
+.gx-lh-fixed{font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; background:rgba(34,197,94,.16); color:#16A34A}
+html[data-theme="dark"] .gx-lh-fixed{color:#4ADE80}
+.gx-lh-cnt{font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; background:var(--b-a10); color:var(--b)}
+.gx-lh-copy{margin-left:auto; border:1px solid var(--border2); background:var(--glass-bg-strong); color:var(--text-2); font:700 11px 'IBM Plex Sans Thai',sans-serif; padding:4px 10px; border-radius:999px; cursor:pointer}
+.gx-lh-copy:hover{border-color:var(--b); color:var(--b)}
+.gx-lh-more{color:var(--b); font-weight:700; margin-left:6px}

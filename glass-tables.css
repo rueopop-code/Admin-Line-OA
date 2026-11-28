@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════════════════════════════
+   📋 รายการออเดอร์ / ตาราง v2  (โหลดต่อจาก glass-theme.css)
+   • แถบ "วันนี้ | ทั้งหมด" + แท็บสถานะพร้อมตัวเลข
+   • ตาราง 3 แบบ: A Glass Rows (แนะนำ) · B Card Rows · C Minimal
+   ═══════════════════════════════════════════════════════════════════ */
+:root{--st-pending:#F59E0B; --st-sent:#3B82F6; --st-confirmed:#16A34A; --st-shipped:#8B5CF6; --st-done:#0D9488; --st-cancelled:#9CA3AF}
+tbody tr:has(.status-picker-btn[data-status="pending"]),   .gx-st-pending  {--st:var(--st-pending)}
+tbody tr:has(.status-picker-btn[data-status="sent"]),      .gx-st-sent     {--st:var(--st-sent)}
+tbody tr:has(.status-picker-btn[data-status="confirmed"]), .gx-st-confirmed{--st:var(--st-confirmed)}
+tbody tr:has(.status-picker-btn[data-status="shipped"]),   .gx-st-shipped  {--st:var(--st-shipped)}
+tbody tr:has(.status-picker-btn[data-status="done"]),      .gx-st-done     {--st:var(--st-done)}
+tbody tr:has(.status-picker-btn[data-status="cancelled"]), .gx-st-cancelled{--st:var(--st-cancelled)}
+
+/* ── หัวการ์ดรายการ ── */
+.orders-head{background:transparent !important; border-bottom:1px solid var(--border) !important; flex-wrap:wrap; gap:10px; padding:16px 18px 12px !important}
+.orders-head::after{display:none !important}
+.orders-head h2{color:var(--text) !important; font-size:16px !important}
+.orders-head h2 svg{color:var(--b)}
+.orders-card, .customer-card{padding:0 !important; overflow:hidden}
+
+/* ── สวิตช์ วันนี้ | ทั้งหมด ── */
+.gx-scope{display:inline-flex; background:var(--b-a10); border:1px solid var(--b-a18); border-radius:14px; padding:4px; gap:4px}
+.gx-scope button{border:none; background:none; cursor:pointer; font:inherit; font-weight:700; font-size:13px; color:var(--text-2);
+  padding:8px 14px; border-radius:10px; display:flex; align-items:center; gap:7px; transition:all .25s}
+.gx-scope button b{font-size:11.5px; min-width:22px; padding:1px 7px; border-radius:999px; background:var(--glass-bg-strong); color:var(--b)}
+.gx-scope button.on{background:var(--b-grad); color:#fff; box-shadow:0 8px 18px -8px var(--b-a50)}
+.gx-scope button.on b{background:rgba(255,255,255,.25); color:#fff}
+
+/* ── สรุปวันนี้ (mini KPI) ── */
+.gx-today-strip{display:flex; gap:10px; flex-wrap:wrap; padding:12px 18px 2px}
+.gx-tchip{display:flex; align-items:center; gap:9px; padding:9px 13px; border-radius:14px;
+  background:var(--surface2); border:1px solid var(--border); min-width:140px; flex:1}
+.gx-tchip i{font-style:normal; width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:var(--b-a10); flex-shrink:0}
+.gx-tchip b{display:block; font-family:'Prompt',sans-serif; font-size:17px; color:var(--text); line-height:1.15}
+.gx-tchip small{font-size:11px; color:var(--text-3); font-weight:600}
+
+/* ── แท็บสถานะ (แปลง .filter-bar เดิม) ── */
+.gx-status-tabs{background:transparent !important; border:none !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  border-radius:0 !important; margin:0 !important; padding:10px 14px 0 !important; gap:4px !important;
+  border-bottom:1px solid var(--border) !important; flex-wrap:nowrap !important; overflow-x:auto; scrollbar-width:none}
+.gx-status-tabs::-webkit-scrollbar{display:none}
+.gx-status-tabs .fchip{
+  background:transparent !important; border:none !important; border-radius:12px 12px 0 0 !important;
+  color:var(--text-3) !important; padding:10px 13px 12px !important; font-weight:700 !important; font-size:13px !important;
+  display:inline-flex !important; align-items:center; gap:7px; white-space:nowrap; position:relative; box-shadow:none !important; flex-shrink:0;
+}
+.gx-status-tabs .fchip::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--st, var(--b)); box-shadow:0 0 0 3px color-mix(in srgb, var(--st, var(--b)) 20%, transparent)}
+.gx-status-tabs .fchip[data-filter="all"]::before, .gx-status-tabs .fchip[data-f="all"]::before{background:var(--text-3); box-shadow:none}
+.gx-status-tabs .fchip:has(svg)::before{display:none}
+.gx-status-tabs .fchip::after{content:''; position:absolute; left:10px; right:10px; bottom:0; height:3px; border-radius:3px 3px 0 0;
+  background:var(--st, var(--b)); transform:scaleX(0); transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.gx-status-tabs .fchip:hover{color:var(--text) !important; background:var(--b-a10) !important}
+.gx-status-tabs .fchip.active{color:var(--text) !important; background:color-mix(in srgb, var(--st, var(--b)) 11%, transparent) !important}
+.gx-status-tabs .fchip.active::after{transform:scaleX(1)}
+.gx-status-tabs .fchip svg{color:var(--st) !important}
+.gx-cnt{font-size:11px; font-weight:800; min-width:22px; text-align:center; padding:1px 7px; border-radius:999px;
+  background:color-mix(in srgb, var(--st, var(--text-3)) 15%, transparent); color:var(--st, var(--text-2))}
+.fchip.active .gx-cnt{background:var(--st, var(--b)); color:#fff}
+.gx-status-tabs .auto-notify{margin-left:auto; white-space:nowrap; flex-shrink:0; padding:0 4px 8px; color:var(--text-3); display:flex; align-items:center; gap:8px; font-size:12.5px}
+.fchip[data-filter="pending"], .fchip[data-f="pending"]{--st:var(--st-pending)}
+.fchip[data-filter="confirmed"], .fchip[data-f="confirmed"]{--st:var(--st-confirmed)}
+.fchip[data-filter="shipped"], .fchip[data-f="shipped"]{--st:var(--st-shipped)}
+.fchip[data-filter="done"], .fchip[data-f="done"]{--st:var(--st-done)}
+.fchip[data-filter="cancelled"], .fchip[data-f="cancelled"]{--st:var(--st-cancelled)}
+.fchip[data-filter="line_chat"], .fchip[data-c="line"]{--st:#06C755}
+.fchip[data-filter="sales_view"]{--st:#E65100}
+.fchip[data-c="repeat"]{--st:var(--st-done)} .fchip[data-c="vip"]{--st:#F59E0B} .fchip[data-c="noline"]{--st:var(--st-cancelled)}
+
+/* ช่องค้นหา */
+.search-wrap-admin input, .cust-search{border-radius:14px !important; padding-top:12px !important; padding-bottom:12px !important;
+  background:var(--glass-bg) !important; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:var(--glass-hi), var(--glass-shadow) !important}
+
+/* ── ตาราง: พื้นฐานร่วม ── */
+.pro-table-wrap, .orders-card .pro-table-wrap{border:none !important; border-radius:0 !important}
+.pro-table-wrap table thead tr, table thead tr{background:transparent !important}
+.pro-table-wrap th{font-size:11.5px !important; letter-spacing:.3px !important; text-transform:none !important; color:var(--text-3) !important;
+  border-top:none !important; border-bottom:1px solid var(--border2) !important; background:var(--surface2) !important}
+tbody tr:has(.status-picker-btn) td:first-child{border-left:none !important}
+tbody tr:has(.status-picker-btn){background:transparent !important; opacity:1 !important}
+tbody tr:has(.status-picker-btn[data-status="cancelled"]) td{opacity:.6}
+.pro-table-wrap td{color:var(--text-2)}
+.pro-table-wrap td strong{color:var(--text)}
+.pro-table-wrap td code{background:var(--b-a10) !important; color:var(--b) !important; padding:3px 8px !important; border-radius:8px !important; font-weight:700; font-size:12px}
+.empty-row td{text-align:center !important; padding:40px 16px !important; color:var(--text-3) !important; font-size:13.5px}
+.gx-empty-ico{display:block; font-size:34px; margin-bottom:6px}
+
+/* ปุ่ม/ป้ายสถานะ = pill สีตามสถานะ */
+.status-picker-btn, .gx-pill{border-radius:999px !important; font-weight:700 !important;
+  background:color-mix(in srgb, var(--st, var(--b)) 13%, transparent) !important; color:var(--st, var(--b)) !important;
+  border:1px solid color-mix(in srgb, var(--st, var(--b)) 30%, transparent) !important}
+.gx-pill{display:inline-flex; align-items:center; gap:5px; padding:3px 10px; font-size:11.5px; white-space:nowrap}
+.gx-pill::before{content:''; width:6px; height:6px; border-radius:50%; background:currentColor}
+.status-picker-btn[data-status="pending"]{--st:var(--st-pending)} .status-picker-btn[data-status="sent"]{--st:var(--st-sent)}
+.status-picker-btn[data-status="confirmed"]{--st:var(--st-confirmed)} .status-picker-btn[data-status="shipped"]{--st:var(--st-shipped)}
+.status-picker-btn[data-status="done"]{--st:var(--st-done)} .status-picker-btn[data-status="cancelled"]{--st:var(--st-cancelled)}
+.row-actions .icon-btn{border-radius:10px !important; transition:transform .2s cubic-bezier(.3,1.6,.5,1) !important}
+.row-actions .icon-btn:hover{transform:translateY(-2px) scale(1.08)}
+html[data-theme="dark"] .row-actions .icon-btn{background:rgba(255,255,255,.06) !important}
+
+/* avatar ลูกค้า (เพิ่มจาก JS) */
+.gx-ava{display:inline-grid; place-items:center; width:34px; height:34px; border-radius:11px; margin-right:10px;
+  font-weight:800; font-size:13px; color:#fff; background:hsl(var(--h,350) 68% 52%); box-shadow:0 6px 14px -6px hsl(var(--h,350) 70% 40%); flex-shrink:0}
+.gx-namecell{display:flex; align-items:center}
+
+/* (สไตล์ตาราง A/B/C ย้ายไปอยู่ใน glass-variants.css) */
+
+/* แถวใหม่เข้ามา */
+tbody tr.row-new td{animation:gx-rownew 2.4s ease}
+@keyframes gx-rownew{0%{background:color-mix(in srgb, var(--b) 30%, transparent)}100%{background:transparent}}
+
+@media(max-width:600px){
+  .gx-scope{width:100%} .gx-scope button{flex:1; justify-content:center}
+  .gx-tchip{min-width:calc(50% - 5px)}
+}
+
+/* ── ตารางออเดอร์ของจริง: กันคอลัมน์บีบจนแถวสูง ── */
+#page-1 .orders-card table{min-width:1240px}
+#page-2 .customer-card table{min-width:860px}
+.row-actions{flex-wrap:nowrap !important; gap:4px !important}
+.row-actions .icon-btn{width:30px !important; height:30px !important; padding:0 !important; display:inline-grid !important; place-items:center; font-size:13px !important; flex-shrink:0}
+.items-list{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; max-width:280px; line-height:1.45}
+.status-picker-btn, .status-picker-btn .sp-text{white-space:nowrap !important}
+#page-1 .orders-card td:nth-child(2){min-width:170px}
+#page-1 .orders-card td:nth-child(7) > span{white-space:nowrap}
+#page-1 .orders-card td{padding-top:11px !important; padding-bottom:11px !important}

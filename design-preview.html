@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตัวอย่างดีไซน์ — Glass × Red</title>
+<meta name="theme-color" content="#E0243A">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+/* ── โครงพื้นฐาน (ย่อจาก index.html เดิม — ชื่อคลาสเดียวกัน) ── */
+:root{--text:#1E1418;--text-2:#3E3237;--text-3:#7A6D73;--text-4:#A2959B;--border:rgba(60,10,20,.09);--border2:rgba(60,10,20,.15);--row-border:rgba(60,10,20,.07);
+  --gray-100:#F3EEF0;--gray-200:#E6DFE2;--gray-300:#D3CACE;--green:#16A34A;--green-bg:#ECFDF3;--amber:#D97706;--amber-bg:#FFF7E6;--blue:#2563EB;--blue-bg:#EEF4FF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-size:14px;line-height:1.55;min-height:100vh}
+button{font-family:inherit}
+header{color:#fff;padding:0 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;z-index:50;gap:10px}
+.admin-logo{font-family:'Prompt',sans-serif;font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px}
+.logo-dot{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:16px;border:2px solid rgba(255,255,255,.4)}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.hdr-icon-btn{width:38px;height:38px;display:grid;place-items:center;cursor:pointer;padding:0}
+.refresh-btn{padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.live-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.hdr-title{font-family:'Prompt',sans-serif;font-weight:700;font-size:16px}
+.hdr-sub{font-size:11.5px;opacity:.8}
+.admin-nav{display:flex;position:sticky;z-index:49}
+.nav-tab{padding:11px 16px;font-size:13px;white-space:nowrap;background:none;cursor:pointer;display:flex;align-items:center;gap:9px;position:relative;flex-shrink:0;width:auto;text-align:left}
+.sidebar-brand{display:none;align-items:center;gap:10px}
+.sidebar-brand-text{font-family:'Prompt',sans-serif;font-weight:700;font-size:14.5px;line-height:1.3}
+.sidebar-brand-text span{display:block;font-size:11px}
+.nav-sep{font-size:10.5px;font-weight:700;letter-spacing:.6px;color:var(--text-4);padding:12px 14px 4px;text-transform:uppercase;display:none}
+@media(min-width:901px){.admin-nav{flex-direction:column;overflow-y:auto}.sidebar-brand{display:flex}.nav-sep{display:block}.admin-nav .spacer{flex:1}}
+@media(max-width:900px){.admin-nav{overflow-x:auto;scrollbar-width:none}.admin-nav .spacer,.nav-foot{display:none}}
+.admin-page{max-width:1400px;margin:0 auto;padding:22px 18px 80px;display:none}
+.admin-page.on{display:block}
+.pro-page-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding-bottom:14px;position:relative}
+.pro-page-head::after{content:'';position:absolute;left:0;bottom:-1px}
+.page-title{font-size:21px;display:flex;align-items:center;gap:9px;color:var(--text)}
+.pro-head-sub{font-size:12.5px;color:var(--text-3)}
+.pro-head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.stats{margin-bottom:18px}
+.stat-card{position:relative;cursor:pointer}
+.stat-num{font-family:'Prompt',sans-serif;line-height:1.1;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.stat-label{color:var(--text-3)}
+.stat-ico{font-size:18px;margin-bottom:10px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.stat-card.green .stat-ico{background:rgba(255,255,255,.2)}
+.stat-trend{font-size:11.5px;font-weight:700;margin-top:6px;color:var(--green)}
+.stat-card.green .stat-trend{color:#fff;opacity:.9}
+.exec-section-title{font-family:'Prompt',sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;margin:22px 0 12px}
+.pro-kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.pro-kpi{padding:15px 16px;display:flex;align-items:center;gap:12px}
+.pro-kpi-icon{width:42px;height:42px;display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.pro-kpi-num{font-family:'Prompt',sans-serif;font-size:21px;color:var(--text);line-height:1.15;font-variant-numeric:tabular-nums}
+.pro-kpi-lbl{font-size:11.5px;color:var(--text-3);font-weight:600}
+.bento-main{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:18px}
+.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-12{grid-column:span 12}
+@media(max-width:1000px){.bento-main>*{grid-column:span 12 !important}}
+.exec-card{padding:16px 18px}
+.exec-card-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.exec-card-title{font-family:'Prompt',sans-serif;font-weight:700;font-size:14px;color:var(--text)}
+.exec-period-switch{display:flex;gap:3px;padding:3px}
+.exec-period-btn{border:none;background:none;padding:6px 12px;font-size:12px;font-weight:700;color:var(--text-3);border-radius:9px;cursor:pointer}
+.chart-wrap{position:relative;height:260px}
+.donut-wrap{position:relative;height:220px}
+.exec-donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.exec-donut-center .n{font-family:'Prompt',sans-serif;font-weight:800;font-size:26px;color:var(--text)}
+.exec-donut-center .l{font-size:11px;color:var(--text-3)}
+.exec-mini-row{display:flex;align-items:center;gap:10px;padding:9px 6px;cursor:pointer}
+.exec-mini-avatar{width:34px;height:34px;display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.exec-mini-title{font-size:13px;font-weight:700;color:var(--text)}
+.exec-mini-sub{font-size:11.5px;color:var(--text-3)}
+.exec-mini-val{margin-left:auto;font-weight:700;font-size:13px}
+.bar{height:7px;border-radius:9px;background:var(--b-a10);overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--b-grad);width:0;transition:width 1.2s cubic-bezier(.2,.9,.3,1)}
+.filter-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;padding:11px 14px}
+.fchip{padding:6px 14px;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--text-2)}
+.search{flex:1;min-width:180px;padding:9px 13px;font-size:13px}
+.orders-card{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:11px 14px;font-size:12px;font-weight:700}
+td{padding:11px 14px;color:var(--text-2)}
+tbody tr{cursor:pointer}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.s-pending{background:var(--amber-bg);color:var(--amber)}.s-confirmed{background:var(--blue-bg);color:var(--blue)}
+.s-shipped{background:rgba(139,92,246,.13);color:#8B5CF6}.s-done{background:var(--green-bg);color:var(--green)}
+.s-cancelled{background:var(--b-a10);color:var(--b)}
+.load-btn,.btn-primary{padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn-secondary{padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.form-grid label,.fld label{display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:5px}
+.form-grid input,.form-grid select,.form-grid textarea,.fld input,.fld select{width:100%;padding:10px 12px;font-size:13.5px;font-family:inherit}
+.full{grid-column:1/-1}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+.switch{position:relative;display:inline-block;width:42px;height:24px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;border-radius:24px;transition:.3s}
+.slider:before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked+.slider:before{transform:translateX(18px)}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px solid var(--row-border)}
+.set-row:last-child{border-bottom:none}
+.set-row b{font-size:13.5px;color:var(--text)} .set-row small{display:block;color:var(--text-3);font-size:12px}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.prod{padding:14px}
+.prod-img{height:110px;border-radius:12px;display:grid;place-items:center;font-size:44px;background:var(--b-a10);margin-bottom:10px;transition:filter .3s}
+.prod.off .prod-img{filter:grayscale(1) opacity(.5)}
+.prod-name{font-weight:700;color:var(--text)} .prod-price{color:var(--b);font-weight:800;font-family:'Prompt',sans-serif}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:9px;border:1px solid var(--border2);background:var(--b-a10);color:var(--b);font-weight:800;cursor:pointer}
+.modal-bg{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:14px}
+.modal-bg.show{display:flex}
+.modal{width:100%;max-width:520px;max-height:90vh;overflow:auto;animation:gx-pop .4s cubic-bezier(.2,.9,.25,1.15)}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 20px}
+.modal-hdr h3{font-family:'Prompt',sans-serif;font-size:16px}
+.modal-close{width:32px;height:32px;border-radius:50%;border:none;cursor:pointer;font-size:14px}
+.modal-body{padding:16px 20px}
+.modal-ftr{display:flex;gap:8px;justify-content:flex-end;padding:0 20px 18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:3000;padding:11px 18px;border-radius:14px;color:#fff;font-weight:700;font-size:13px;background:var(--b-grad);box-shadow:0 14px 30px -10px var(--b-a50);transition:all .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+/* แกลเลอรีสไตล์ */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.gal{grid-template-columns:1fr}}
+.gal-card{padding:16px;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.gal-card:hover{transform:translateY(-4px)}
+.gal-card.on{outline:2.5px solid var(--b);outline-offset:3px}
+.mini{display:grid;gap:6px;margin:12px 0 10px}
+.mini i{display:block;height:34px;border-radius:9px;background:var(--b-a18)}
+.mini i.h{background:var(--b-grad)}
+.gal-card h5{font-family:'Prompt',sans-serif;font-size:14.5px;color:var(--text)}
+.gal-card p{font-size:12px;color:var(--text-3)}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--b-grad);color:#fff;margin-left:6px;vertical-align:middle}
+.sw-big{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.sw-tile{border-radius:16px;padding:14px;color:#fff;cursor:pointer;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;border:none;text-align:left;font-weight:700;transition:transform .25s cubic-bezier(.3,1.6,.5,1);box-shadow:0 12px 26px -12px rgba(0,0,0,.4)}
+.sw-tile:hover{transform:translateY(-4px) scale(1.03)}
+.sw-tile.on{outline:3px solid var(--text);outline-offset:3px}
+.sw-tile code{font-size:11px;opacity:.85;font-weight:500}
+.cust-list .exec-mini-row{border-bottom:1px solid var(--row-border)}
+.icon-btn{width:32px;height:32px;border:none;background:var(--b-a10);cursor:pointer;font-size:14px}
+.orders-head h2{font-size:16px}
+.exec-mini-row .gx-pill{margin-top:3px;font-size:10.5px;padding:2px 8px}
+</style>
+<link rel="stylesheet" href="glass-theme.css">
+<link rel="stylesheet" href="glass-tables.css">
+<link rel="stylesheet" href="glass-formal.css">
+<link rel="stylesheet" href="glass-variants.css">
+<link rel="stylesheet" href="glass-parts.css">
+<link rel="stylesheet" href="glass-micro.css">
+<script src="glass-theme.js"></script>
+<script src="glass-variants.js"></script>
+<script src="glass-micro.js"></script>
+<script src="glass-micro-panel.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="admin-logo"><span class="logo-dot">🛒</span><div><div class="hdr-title">มนชิน ซัพพลาย</div><div class="hdr-sub">ตัวอย่างดีไซน์ Glass × Red</div></div></div>
+  <div class="hdr-right" data-gx-slot>
+    <span class="live-dot on" title="เรียลไทม์"></span>
+    <button class="refresh-btn" onclick="refreshDemo()">⟳ รีเฟรช</button>
+  </div>
+</header>
+
+<nav class="admin-nav">
+  <div class="sidebar-brand"><span class="logo-dot" style="background:var(--b-grad);color:#fff">🛒</span><div class="sidebar-brand-text">มนชิน ซัพพลาย<span>Admin Panel</span></div></div>
+  <div class="nav-sep">ภาพรวม</div>
+  <button class="nav-tab active" data-page="home">🏠 <span>หน้าหลัก</span></button>
+  <button class="nav-tab" data-page="orders">📦 <span>ออเดอร์</span></button>
+  <button class="nav-tab" data-page="customers">👥 <span>ลูกค้า</span></button>
+  <button class="nav-tab" data-page="products">🛍️ <span>สินค้า</span></button>
+  <div class="nav-sep">ระบบ</div>
+  <button class="nav-tab" data-page="settings">⚙️ <span>ตั้งค่า</span></button>
+  <button class="nav-tab" data-page="styles">🎨 <span>เลือกสไตล์</span></button>
+  <span class="spacer"></span>
+  <div class="nav-foot gx-glass" style="padding:12px;margin:8px 4px 2px;font-size:12px;color:var(--text-3)">กดปุ่ม 🎨 มุมขวาบน เพื่อเปลี่ยนสี / Bento / มืด-สว่าง</div>
+</nav>
+
+<!-- ═══ หน้าหลัก ═══ -->
+<section class="admin-page on" id="page-home" data-gx-page>
+  <div class="pro-page-head">
+    <div><div class="page-title">📊 ภาพรวมวันนี้</div><div class="pro-head-sub">ข้อมูลตัวอย่าง — กดการ์ดเพื่อกรองออเดอร์</div></div>
+    <div class="pro-head-actions"><button class="btn-secondary" onclick="go('orders')">ดูออเดอร์ทั้งหมด</button><button class="load-btn" onclick="openOrder()">＋ สร้างออเดอร์</button></div>
+  </div>
+
+  <div class="stats" id="statsRow">
+    <div class="stat-card red clickable" onclick="filterGo('all')"><div class="stat-ico">🧾</div><div class="stat-num" id="st-total">0</div><div class="stat-label">ออเดอร์ทั้งหมด</div></div>
+    <div class="stat-card orange clickable" onclick="filterGo('pending')"><div class="stat-ico">⏳</div><div class="stat-num" id="st-pending">0</div><div class="stat-label">รอดำเนินการ</div></div>
+    <div class="stat-card blue clickable" onclick="filterGo('confirmed')"><div class="stat-ico">✅</div><div class="stat-num" id="st-confirmed">0</div><div class="stat-label">ยืนยันแล้ว</div></div>
+    <div class="stat-card purple clickable" onclick="filterGo('shipped')"><div class="stat-ico">🚚</div><div class="stat-num" id="st-shipped">0</div><div class="stat-label">กำลังจัดส่ง</div></div>
+    <div class="stat-card teal clickable" onclick="filterGo('done')"><div class="stat-ico">🎉</div><div class="stat-num" id="st-done">0</div><div class="stat-label">เสร็จสิ้น</div></div>
+    <div class="stat-card green clickable" onclick="filterGo('all')"><div class="stat-ico">💰</div><div class="stat-num" id="st-rev">0</div><div class="stat-label">รายได้รวม (฿)</div><div class="stat-trend">▲ 18.4% จากสัปดาห์ก่อน</div></div>
+  </div>
+
+  <div class="exec-section-title">⚡ KPI วันนี้</div>
+  <div class="pro-kpi-row">
+    <div class="pro-kpi"><div class="pro-kpi-icon">📅</div><div><div class="pro-kpi-num" id="k1">0</div><div class="pro-kpi-lbl">ยอดขายวันนี้ (฿)</div></div></div>
+    <div class="pro-kpi"><div class="pro-kpi-icon">🧾</div><div><div class="pro-kpi-num" id="k2">0</div><div class="pro-kpi-lbl">ออเดอร์วันนี้</div></div></div>
+    <div class="pro-kpi"><div class="pro-kpi-icon">🙋</div><div><div class="pro-kpi-num" id="k3">0</div><div class="pro-kpi-lbl">ลูกค้าใหม่</div></div></div>
+    <div class="pro-kpi"><div class="pro-kpi-icon">📦</div><div><div class="pro-kpi-num" id="k4">0</div><div class="pro-kpi-lbl">เฉลี่ย/ออเดอร์ (฿)</div></div></div>
+  </div>
+
+  <div class="bento-main">
+    <div class="exec-card span-8">
+      <div class="exec-card-hdr"><div class="exec-card-title">📈 ยอดขาย</div>
+        <div class="exec-period-switch"><button class="exec-period-btn active" data-p="7">7 วัน</button><button class="exec-period-btn" data-p="30">30 วัน</button><button class="exec-period-btn" data-p="12">รายเดือน</button></div></div>
+      <div class="chart-wrap"><canvas id="salesChart"></canvas></div>
+    </div>
+    <div class="exec-card span-4">
+      <div class="exec-card-hdr"><div class="exec-card-title">🥯 สถานะออเดอร์</div></div>
+      <div class="donut-wrap"><canvas id="donut"></canvas><div class="exec-donut-center"><div class="n" id="donutN">0</div><div class="l">ออเดอร์</div></div></div>
+    </div>
+    <div class="exec-card span-7">
+      <div class="exec-card-hdr"><div class="exec-card-title">📅 ออเดอร์วันนี้ <span class="gx-cnt" id="latestN" style="--st:var(--b)">0</span></div><button class="btn-secondary" onclick="scope='today';filter='all';go('orders')">ดูทั้งหมด →</button></div>
+      <div class="filter-bar gx-status-tabs" id="homeTabs" style="padding:0 0 0 !important;margin:-4px 0 6px !important">
+        <button class="fchip active" data-f="all">ทั้งหมด</button><button class="fchip" data-f="pending">รอ</button><button class="fchip" data-f="confirmed">ยืนยัน</button><button class="fchip" data-f="shipped">ส่ง</button><button class="fchip" data-f="done">เสร็จ</button></div>
+      <div id="latest"></div>
+    </div>
+    <div class="exec-card span-5">
+      <div class="exec-card-hdr"><div class="exec-card-title">🏆 สินค้าขายดี</div></div>
+      <div id="best"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ออเดอร์ ═══ -->
+<section class="admin-page" id="page-orders" data-gx-page>
+  <div class="pro-page-head">
+    <div><div class="page-title">📦 ออเดอร์</div><div class="pro-head-sub">กดแถวเพื่อแก้ไข • ค้นหา • กรองตามสถานะ</div></div>
+    <div class="pro-head-actions"><button class="load-btn" onclick="openOrder()">＋ สร้างออเดอร์</button></div>
+  </div>
+  <input class="search cust-search" id="q" placeholder="🔍 ค้นหาชื่อลูกค้า / เลขออเดอร์ / สินค้า" style="width:100%;margin-bottom:14px">
+  <div class="orders-card">
+    <div class="orders-head" style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="font-family:Prompt,sans-serif;display:flex;gap:8px;align-items:center">📦 รายการออเดอร์</h2>
+        <div class="gx-scope" id="scope"><button type="button" data-scope="today">📅 วันนี้ <b>0</b></button><button type="button" data-scope="all">🗂 ทั้งหมด <b>0</b></button></div></div>
+      <div style="display:flex;gap:8px"><button class="btn-secondary" onclick="toast('🖨️ ส่งไปเครื่องพิมพ์ (ตัวอย่าง)')">🖨️ ปริ้นทั้งหมด</button></div>
+    </div>
+    <div class="gx-today-strip" id="strip"></div>
+    <div class="filter-bar gx-status-tabs" id="chips">
+      <button class="fchip active" data-f="all">ทั้งหมด <span class="gx-cnt">0</span></button><button class="fchip" data-f="pending">รอดำเนินการ <span class="gx-cnt">0</span></button>
+      <button class="fchip" data-f="confirmed">ยืนยันแล้ว <span class="gx-cnt">0</span></button><button class="fchip" data-f="shipped">กำลังจัดส่ง <span class="gx-cnt">0</span></button>
+      <button class="fchip" data-f="done">เสร็จสิ้น <span class="gx-cnt">0</span></button><button class="fchip" data-f="cancelled">ยกเลิก <span class="gx-cnt">0</span></button>
+    </div>
+    <div class="pro-table-wrap" style="overflow-x:auto"><table><thead><tr><th>ออเดอร์</th><th>ลูกค้า</th><th>สินค้า</th><th style="text-align:right">ยอด</th><th>ชำระ</th><th>สถานะ</th><th>เวลา</th><th>จัดการ</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ═══ ลูกค้า ═══ -->
+<section class="admin-page" id="page-customers" data-gx-page>
+  <div class="pro-page-head"><div><div class="page-title">👥 ฐานข้อมูลลูกค้า</div><div class="pro-head-sub">กรอกฟอร์มแล้วกดบันทึก — ลูกค้าใหม่จะเข้ารายการทันที</div></div></div>
+  <div class="bento-main">
+    <div class="exec-card span-5">
+      <div class="exec-card-title" style="margin-bottom:12px">➕ เพิ่มลูกค้า</div>
+      <form class="form-grid" id="custForm">
+        <div><label>ชื่อ</label><input name="name" required placeholder="เช่น คุณสมชาย"></div>
+        <div><label>เบอร์โทร</label><input name="tel" required pattern="0[0-9]{8,9}" placeholder="08xxxxxxxx"></div>
+        <div class="full"><label>ที่อยู่</label><textarea name="addr" rows="2" placeholder="บ้านเลขที่ ถนน ตำบล"></textarea></div>
+        <div><label>กลุ่ม</label><select name="tier"><option>ทั่วไป</option><option>VIP</option><option>ร้านค้าส่ง</option></select></div>
+        <div style="display:flex;align-items:flex-end;gap:10px;padding-bottom:6px"><label class="switch"><input type="checkbox" name="line" checked><span class="slider"></span></label><span style="font-size:13px;color:var(--text-2)">ผูก LINE แล้ว</span></div>
+        <div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button type="reset" class="btn-secondary">ล้าง</button><button type="submit" class="load-btn">💾 บันทึกลูกค้า</button></div>
+      </form>
+    </div>
+    <div class="customer-card span-7" style="align-self:start">
+      <div class="orders-head" style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-family:Prompt,sans-serif">👥 รายชื่อลูกค้า</h2><span class="pro-count-pill" style="padding:3px 10px;border-radius:999px"><span id="custN">0</span> คน</span></div>
+      <div class="filter-bar gx-status-tabs" id="custTabs">
+        <button class="fchip active" data-c="all" data-f="all">ทั้งหมด <span class="gx-cnt">0</span></button><button class="fchip" data-c="vip">VIP <span class="gx-cnt">0</span></button>
+        <button class="fchip" data-c="line">ผูก LINE <span class="gx-cnt">0</span></button><button class="fchip" data-c="noline">ยังไม่ผูก <span class="gx-cnt">0</span></button></div>
+      <div class="pro-table-wrap" style="overflow-x:auto"><table><thead><tr><th>ลูกค้า</th><th>เบอร์โทร</th><th>กลุ่ม</th><th style="text-align:right">ยอดสะสม</th><th>LINE</th></tr></thead><tbody id="custList"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ สินค้า ═══ -->
+<section class="admin-page" id="page-products" data-gx-page>
+  <div class="pro-page-head"><div><div class="page-title">🛍️ จัดการสินค้า</div><div class="pro-head-sub">Toggle เปิด/ปิดการขาย • ปรับสต็อก +/−</div></div></div>
+  <div class="prod-grid" id="prods"></div>
+</section>
+
+<!-- ═══ ตั้งค่า ═══ -->
+<section class="admin-page" id="page-settings" data-gx-page>
+  <div class="pro-page-head"><div><div class="page-title">⚙️ ตั้งค่า</div><div class="pro-head-sub">ทุก Toggle และช่องกรอกใช้งานได้จริง</div></div></div>
+  <div class="bento-main">
+    <div class="exec-card span-6">
+      <div class="exec-card-title" style="margin-bottom:6px">🔔 การแจ้งเตือน</div>
+      <div class="set-row"><div><b>แจ้งลูกค้าทาง LINE อัตโนมัติ</b><small>ส่งข้อความเมื่อสถานะออเดอร์เปลี่ยน</small></div><label class="switch"><input type="checkbox" checked data-set="แจ้ง LINE"><span class="slider"></span></label></div>
+      <div class="set-row"><div><b>เสียงเตือนออเดอร์ใหม่</b><small>เล่นเสียงเมื่อมีออเดอร์เข้า</small></div><label class="switch"><input type="checkbox" data-set="เสียงเตือน"><span class="slider"></span></label></div>
+      <div class="set-row"><div><b>เตือนสต็อกใกล้หมด</b><small>เมื่อเหลือน้อยกว่าที่กำหนด</small></div><label class="switch"><input type="checkbox" checked data-set="เตือนสต็อก"><span class="slider"></span></label></div>
+      <div class="set-row"><div><b>โหมดมืด</b><small>เหมือนปุ่ม 🌙 บนหัวเว็บ</small></div><label class="switch"><input type="checkbox" id="darkToggle"><span class="slider"></span></label></div>
+    </div>
+    <div class="exec-card span-6">
+      <div class="exec-card-title" style="margin-bottom:12px">🏪 ข้อมูลร้าน</div>
+      <form class="form-grid" id="shopForm">
+        <div class="full"><label>ชื่อร้าน</label><input value="มนชิน ซัพพลาย" name="shop"></div>
+        <div><label>เวลาเปิด</label><input type="time" value="08:00"></div>
+        <div><label>เวลาปิด</label><input type="time" value="20:00"></div>
+        <div><label>ค่าส่งขั้นต่ำ (฿)</label><input type="number" value="40" min="0"></div>
+        <div><label>เตือนสต็อกเมื่อต่ำกว่า</label><input type="range" min="1" max="50" value="10" oninput="this.nextElementSibling.textContent=this.value+' ชิ้น'" style="width:100%"><small style="color:var(--text-3)">10 ชิ้น</small></div>
+        <div class="full" style="display:flex;justify-content:flex-end"><button class="load-btn" type="submit">💾 บันทึกการตั้งค่า</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ เลือกสไตล์ ═══ -->
+<section class="admin-page" id="page-styles" data-gx-page>
+  <div class="pro-page-head"><div><div class="page-title">🎨 ตัวอย่างให้เลือก</div><div class="pro-head-sub">กดเลือกแล้วกลับไปดูหน้าหลักได้เลย — ค่าที่เลือกจะถูกจำไว้</div></div></div>
+
+  <div class="exec-section-title">⓪ ลุคหลัก</div>
+  <div class="gal" id="galLook" style="grid-template-columns:repeat(2,1fr)">
+    <div class="gal-card exec-card" data-look="glass"><h5>🧊 กระจก × แดง</h5><p>ทันสมัย มีแสงสี glow การ์ดเด้ง เหมาะจอโชว์ / ทีมขาย</p>
+      <div class="mini" style="grid-template-columns:1fr 3fr;height:70px"><i style="height:auto;background:var(--b-a18)"></i><div style="display:grid;gap:6px;grid-template-columns:2fr 1fr 1fr"><i class="h" style="height:auto"></i><i></i><i></i></div></div></div>
+    <div class="gal-card exec-card" data-look="formal"><h5>🏛️ กระจก Executive (ทางการ) <span class="tag">ใหม่</span></h5><p>ยังเป็นกระจก + แดง แต่แดงไวน์ลึก มุมโค้งน้อย sidebar กระจกสีถ่าน ป้ายตัวพิมพ์ใหญ่ แอนิเมชันนุ่ม</p>
+      <div class="mini" style="grid-template-columns:1fr 3fr;height:70px"><i style="height:auto;background:linear-gradient(180deg,rgba(28,20,24,.85),var(--b-800));border-radius:6px"></i><div style="display:grid;gap:6px;grid-template-columns:2fr 1fr 1fr"><i style="height:auto;background:linear-gradient(135deg,var(--b-600),var(--b-800));border-radius:6px"></i><i style="background:var(--glass-bg-strong);border-top:2px solid #F59E0B;border-radius:6px"></i><i style="background:var(--glass-bg-strong);border-top:2px solid #3B82F6;border-radius:6px"></i></div></div></div>
+  </div>
+
+  <div class="exec-section-title">① Bento การ์ดสรุป — ควรใช้กี่คอลัมน์?</div>
+  <div class="gal" id="galBento">
+    <div class="gal-card exec-card" data-bento="A"><h5>A · 4 คอลัมน์</h5><p>สมดุล อ่านง่าย รายได้กว้าง 2 ช่อง</p>
+      <div class="mini" style="grid-template-columns:repeat(4,1fr)"><i class="h" style="grid-column:span 2"></i><i></i><i></i><i></i><i></i><i style="grid-column:span 2"></i></div></div>
+    <div class="gal-card exec-card" data-bento="B"><h5>B · 6 คอลัมน์ <span class="tag">แนะนำ</span></h5><p>Bento แท้ — รายได้เป็นฮีโร่ 3×2 เด่นสุด</p>
+      <div class="mini" style="grid-template-columns:repeat(6,1fr);grid-auto-flow:dense"><i class="h" style="grid-column:span 3;grid-row:span 2;height:auto"></i><i style="grid-column:span 2"></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="gal-card exec-card" data-bento="C"><h5>C · 3 คอลัมน์</h5><p>การ์ดใหญ่ ตัวเลขชัด เหมาะจอเล็ก/แท็บเล็ต</p>
+      <div class="mini" style="grid-template-columns:repeat(3,1fr)"><i class="h"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+  <p style="font-size:12.5px;color:var(--text-3);margin-top:10px">💡 คำแนะนำ: เดสก์ท็อปใช้ <b>B (6 คอลัมน์)</b> • แท็บเล็ตปรับเป็น 4 อัตโนมัติ • มือถือ 2 คอลัมน์ • ส่วนกราฟใช้กริด 12 คอลัมน์ (8+4 / 7+5)</p>
+
+  <div class="exec-section-title">② สไตล์ตาราง (ออเดอร์ / ลูกค้า)</div>
+  <div class="gal" id="galTable">
+    <div class="gal-card exec-card" data-table="A"><h5>A · Glass Rows <span class="tag">แนะนำ</span></h5><p>แถบสีสถานะซ้าย + ไล่สีจาง อ่านง่าย ดูหรู</p>
+      <div class="mini"><i style="height:16px;box-shadow:inset 4px 0 0 #F59E0B;background:linear-gradient(90deg,rgba(245,158,11,.18),transparent 50%)"></i><i style="height:16px;box-shadow:inset 4px 0 0 #16A34A;background:linear-gradient(90deg,rgba(22,163,74,.18),transparent 50%)"></i><i style="height:16px;box-shadow:inset 4px 0 0 #8B5CF6;background:linear-gradient(90deg,rgba(139,92,246,.18),transparent 50%)"></i></div></div>
+    <div class="gal-card exec-card" data-table="B"><h5>B · Card Rows</h5><p>แต่ละแถวเป็นการ์ดลอย มีเงา ชี้แล้วยกขึ้น</p>
+      <div class="mini" style="gap:7px"><i style="height:18px;border-left:4px solid #F59E0B;background:var(--glass-bg-strong);box-shadow:0 4px 10px -4px rgba(0,0,0,.25)"></i><i style="height:18px;border-left:4px solid #16A34A;background:var(--glass-bg-strong);box-shadow:0 4px 10px -4px rgba(0,0,0,.25)"></i><i style="height:18px;border-left:4px solid #8B5CF6;background:var(--glass-bg-strong);box-shadow:0 4px 10px -4px rgba(0,0,0,.25)"></i></div></div>
+    <div class="gal-card exec-card" data-table="C"><h5>C · Minimal กระชับ</h5><p>แถวแน่น จุดสีบอกสถานะ เห็นออเดอร์ได้เยอะต่อจอ</p>
+      <div class="mini" style="gap:2px"><i style="height:11px;border-radius:3px"></i><i style="height:11px;border-radius:3px;background:var(--b-a10)"></i><i style="height:11px;border-radius:3px"></i><i style="height:11px;border-radius:3px;background:var(--b-a10)"></i><i style="height:11px;border-radius:3px"></i></div></div>
+  </div>
+  <p style="font-size:12.5px;color:var(--text-3);margin-top:10px">💡 เลือกแล้วกดเมนู <b>ออเดอร์</b> หรือ <b>ลูกค้า</b> เพื่อดูของจริง</p>
+
+  <div class="exec-section-title">③ สีแบรนด์ (โทนแดง)</div>
+  <div class="sw-big" id="swBig"></div>
+
+  <div class="exec-section-title">④ ความแรงเอฟเฟค & โหมด</div>
+  <div class="gal" id="galFx">
+    <div class="gal-card exec-card" data-fx="0.5"><h5>นุ่ม</h5><p>แสงพื้นหลังจาง ดูเรียบหรู สบายตา</p></div>
+    <div class="gal-card exec-card" data-fx="1"><h5>ปกติ <span class="tag">แนะนำ</span></h5><p>กระจก + glow พอดี ๆ</p></div>
+    <div class="gal-card exec-card" data-fx="1.5"><h5>จัดเต็ม</h5><p>แสงสีแรง glow ชัด เหมาะจอโชว์หน้าร้าน</p></div>
+  </div>
+</section>
+
+<!-- Modal แก้ไข/สร้างออเดอร์ -->
+<div class="modal-bg" id="orderModal">
+  <div class="modal">
+    <div class="modal-hdr"><h3 id="omTitle">แก้ไขออเดอร์</h3><button class="modal-close" onclick="closeOrder()">✕</button></div>
+    <form id="orderForm">
+      <div class="modal-body form-grid">
+        <div><label>ลูกค้า</label><input name="cust" required></div>
+        <div><label>ยอด (฿)</label><input name="total" type="number" min="0" required></div>
+        <div class="full"><label>สินค้า</label><input name="items" required></div>
+        <div class="full"><label>สถานะ</label><select name="status">
+          <option value="pending">รอดำเนินการ</option><option value="confirmed">ยืนยันแล้ว</option><option value="shipped">กำลังจัดส่ง</option><option value="done">เสร็จสิ้น</option><option value="cancelled">ยกเลิก</option></select></div>
+      </div>
+      <div class="modal-ftr"><button type="button" class="btn-secondary" onclick="closeOrder()">ยกเลิก</button><button type="submit" class="load-btn">💾 บันทึก</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ST = {pending:'รอดำเนินการ',confirmed:'ยืนยันแล้ว',shipped:'กำลังจัดส่ง',done:'เสร็จสิ้น',cancelled:'ยกเลิก'};
+const names=['คุณสมชาย','คุณมาลี','ร้านป้าแดง','คุณวิทยา','คุณนก','ร้านเจ๊หมวย','คุณต้น','คุณแพรว','คุณบอส','ร้านลุงชัย','คุณจอย','คุณเก่ง'];
+const goods=['ข้าวสาร 5kg','น้ำมันพืช 1L','ไข่ไก่ 30 ฟอง','น้ำตาล 1kg','น้ำดื่ม 12 ขวด','บะหมี่ 30 ซอง','ผงซักฟอก','กาแฟ 3in1'];
+const stats=['pending','confirmed','shipped','done','done','done','cancelled','confirmed'];
+const NOW=Date.now(), SOD=new Date(new Date().toDateString()).getTime();
+let orders = Array.from({length:28},(_,i)=>({id:1040+i,cust:names[i%names.length],items:goods[(i*3)%goods.length]+' ×'+(1+i%4),total:180+((i*137)%1400),status:stats[(i*5)%stats.length],
+  pay:i%3?'transfer':'cod',at:i>=18?SOD+(NOW-SOD)*((i-17)/11):SOD-(28-i)*432e5})).reverse();
+let scope='today';
+const isToday=o=>new Date(o.at).toDateString()===new Date().toDateString();
+const tm=o=>isToday(o)?new Date(o.at).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.':new Date(o.at).toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+let customers = names.slice(0,6).map((n,i)=>({name:n,tel:'08'+(10000000+i*7351).toString().slice(0,8),tier:i%3?'ทั่วไป':'VIP',line:i%2===0}));
+let products = goods.map((g,i)=>({name:g,price:[189,59,129,28,65,159,99,145][i],stock:[24,8,40,3,60,15,0,22][i],on:i!==6,ico:['🍚','🫗','🥚','🧂','💧','🍜','🧺','☕'][i]}));
+let filter='all';
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString('en-US');
+
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000)}
+function go(p){
+  document.querySelectorAll('.admin-page').forEach(s=>s.classList.toggle('on',s.id==='page-'+p));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.page===p));
+  const pg=$('#page-'+p); gxTheme.animate(pg);
+  if(p==='home') renderHome(); if(p==='orders') renderOrders(); if(p==='customers') renderCust(); if(p==='products') renderProds(); if(p==='styles') renderStyles();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav-tab').forEach(t=>t.addEventListener('click',()=>go(t.dataset.page)));
+function filterGo(f){filter=f;go('orders')}
+
+/* หน้าหลัก */
+let salesChart,donut;
+function renderHome(){
+  const real=orders, c=s=>real.filter(o=>o.status===s).length;
+  const rev=real.filter(o=>o.status!=='cancelled').reduce((a,o)=>a+o.total,0);
+  $('#st-total').textContent=real.length; $('#st-pending').textContent=c('pending'); $('#st-confirmed').textContent=c('confirmed');
+  $('#st-shipped').textContent=c('shipped'); $('#st-done').textContent=c('done'); $('#st-rev').textContent=fmt(rev);
+  $('#k1').textContent=fmt(Math.round(rev*0.14)); $('#k2').textContent=7; $('#k3').textContent=3; $('#k4').textContent=fmt(Math.round(rev/real.length));
+  $('#donutN').textContent=real.length;
+  renderLatest();
+  const best=products.map((p,i)=>({...p,sold:[86,64,58,41,37,30,22,18][i]})).sort((a,b)=>b.sold-a.sold).slice(0,5);
+  $('#best').innerHTML=best.map(p=>`<div class="exec-mini-row" onclick="go('products')"><div class="exec-mini-avatar">${p.ico}</div><div style="flex:1"><div class="exec-mini-title">${p.name}</div><div class="bar"><i data-w="${p.sold/86*100}"></i></div></div><div class="exec-mini-val">${p.sold} ชิ้น</div></div>`).join('');
+  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('#best .bar i').forEach(b=>b.style.width=b.dataset.w+'%'),120));
+  drawCharts();
+}
+let homeF='all';
+function renderLatest(){
+  const t=orders.filter(isToday); $('#latestN').textContent=t.length;
+  document.querySelectorAll('#homeTabs .fchip').forEach(c=>{c.classList.toggle('active',c.dataset.f===homeF);let n=c.querySelector('.gx-cnt');if(!n){n=document.createElement('span');n.className='gx-cnt';c.appendChild(n)}n.textContent=c.dataset.f==='all'?t.length:t.filter(o=>o.status===c.dataset.f).length});
+  const l=t.filter(o=>homeF==='all'||o.status===homeF).slice(0,6);
+  $('#latest').innerHTML=l.length?l.map(o=>`<div class="exec-mini-row gx-st-${o.status}" style="box-shadow:inset 3px 0 0 var(--st)" onclick="openOrder(${o.id})">${ava(o.cust)}<div style="min-width:0"><div class="exec-mini-title">#${o.id} · ${o.cust}</div><div class="exec-mini-sub">${tm(o)} · ${o.items}</div></div><div style="margin-left:auto;text-align:right"><div class="exec-mini-val">฿${fmt(o.total)}</div><span class="gx-pill gx-st-${o.status}">${ST[o.status]}</span></div></div>`).join('')
+    :'<div style="text-align:center;padding:24px;color:var(--text-3)">☕ ไม่มีออเดอร์ในสถานะนี้วันนี้</div>';
+}
+document.querySelectorAll('#homeTabs .fchip').forEach(c=>c.addEventListener('click',()=>{homeF=c.dataset.f;renderLatest()}));
+function brandHex(){const d=document.createElement('div');d.style.color='var(--b)';document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c}
+function series(p){return Array.from({length:p},(_,i)=>Math.round(3000+Math.sin(i/1.7)*1400+i*90+((i*7919)%900)))}
+function drawCharts(period){
+  period=period||+(document.querySelector('.exec-period-btn.active').dataset.p);
+  const col=brandHex(), ctx=$('#salesChart').getContext('2d');
+  const g=ctx.createLinearGradient(0,0,0,260); g.addColorStop(0,col.replace('rgb','rgba').replace(')',',.35)')); g.addColorStop(1,col.replace('rgb','rgba').replace(')',',0)'));
+  const labels=period===12?['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.']:Array.from({length:period},(_,i)=>'วัน '+(i+1));
+  const data=period===12?series(12).map(v=>v*26):series(period);
+  if(salesChart) salesChart.destroy();
+  salesChart=new Chart(ctx,{type:'line',data:{labels,datasets:[{data,borderColor:col,backgroundColor:g,fill:true,tension:.42,borderWidth:3,pointRadius:0,pointHoverRadius:6,pointBackgroundColor:col}]},
+    options:{maintainAspectRatio:false,animation:{duration:1200,easing:'easeOutQuart'},plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{beginAtZero:true}}}});
+  const counts=['pending','confirmed','shipped','done','cancelled'].map(s=>orders.filter(o=>o.status===s).length);
+  if(donut) donut.destroy();
+  donut=new Chart($('#donut'),{type:'doughnut',data:{labels:Object.values(ST),datasets:[{data:counts,backgroundColor:['#F59E0B','#3B82F6','#8B5CF6','#14B8A6',col],borderWidth:0,hoverOffset:10}]},
+    options:{maintainAspectRatio:false,cutout:'72%',animation:{animateRotate:true,duration:1200},plugins:{legend:{display:false}},
+      onClick:(e,els)=>{if(els.length)filterGo(['pending','confirmed','shipped','done','cancelled'][els[0].index])}}});
+}
+document.querySelectorAll('.exec-period-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.exec-period-btn').forEach(x=>x.classList.toggle('active',x===b));drawCharts(+b.dataset.p)}));
+
+/* ออเดอร์ */
+const ava=n=>{const ch=n.replace(/^(คุณ|ร้าน)/,'')[0];let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `<span class="gx-ava" style="--h:${h}">${ch}</span>`};
+function renderOrders(){
+  document.querySelectorAll('#chips .fchip').forEach(c=>c.classList.toggle('active',c.dataset.f===filter));
+  document.querySelectorAll('#scope button').forEach(b=>b.classList.toggle('on',b.dataset.scope===scope));
+  const q=$('#q').value.trim();
+  const todays=orders.filter(isToday), base=scope==='today'?todays:orders;
+  const bs=document.querySelectorAll('#scope b'); bs[0].textContent=todays.length; bs[1].textContent=orders.length;
+  document.querySelectorAll('#chips .fchip').forEach(c=>c.querySelector('.gx-cnt').textContent=c.dataset.f==='all'?base.length:base.filter(o=>o.status===c.dataset.f).length);
+  const live=todays.filter(o=>o.status!=='cancelled');
+  $('#strip').innerHTML=`<div class="gx-tchip"><i>🧾</i><div><b>${todays.length}</b><small>ออเดอร์วันนี้</small></div></div>
+    <div class="gx-tchip"><i>💰</i><div><b>฿${fmt(live.reduce((a,o)=>a+o.total,0))}</b><small>ยอดขายวันนี้</small></div></div>
+    <div class="gx-tchip gx-st-pending"><i style="background:color-mix(in srgb,var(--st) 15%,transparent)">⏳</i><div><b>${todays.filter(o=>o.status==='pending').length}</b><small>รอดำเนินการ (วันนี้)</small></div></div>
+    <div class="gx-tchip gx-st-shipped"><i style="background:color-mix(in srgb,var(--st) 15%,transparent)">🚚</i><div><b>${todays.filter(o=>o.status==='shipped').length}</b><small>กำลังจัดส่ง (วันนี้)</small></div></div>`;
+  const rows=base.filter(o=>(filter==='all'||o.status===filter)&&(!q||(o.cust+o.id+o.items).includes(q)));
+  $('#tbody').innerHTML=rows.length?rows.map(o=>`<tr class="gx-row gx-st-${o.status}" onclick="if(!event.target.closest('button'))openOrder(${o.id})">
+      <td><code>#${o.id}</code></td><td><div class="gx-namecell">${ava(o.cust)}<div><strong>${o.cust}</strong><br><small style="color:var(--text-3)">📞 08x-xxx-${String(o.id).slice(-4)}</small></div></div></td>
+      <td>${o.items}</td><td style="text-align:right"><strong>฿${fmt(o.total)}</strong></td>
+      <td><span class="gx-pill" style="--st:${o.pay==='cod'?'#E65100':'#2563EB'}">${o.pay==='cod'?'🏍️ ปลายทาง':'📲 โอน/QR'}</span></td>
+      <td><span class="gx-pill gx-st-${o.status}">${ST[o.status]}</span></td><td style="white-space:nowrap;color:var(--text-3);font-size:12px">${tm(o)}</td>
+      <td><div class="row-actions" style="display:flex;gap:4px"><button class="icon-btn qty-like" title="แชท" onclick="toast('💬 เปิดแชท #${o.id}')">💬</button><button class="icon-btn qty-like" title="ปริ้น" onclick="toast('🖨️ ปริ้น #${o.id}')">🖨️</button><button class="icon-btn qty-like" title="แก้ไข" onclick="openOrder(${o.id})">✏️</button></div></td></tr>`).join('')
+    :`<tr class="empty-row"><td colspan="8"><span class="gx-empty-ico">☕</span>${scope==='today'?'วันนี้ยังไม่มีออเดอร์ในสถานะนี้':'ไม่พบออเดอร์'}</td></tr>`;
+}
+document.querySelectorAll('#scope button').forEach(b=>b.addEventListener('click',()=>{scope=b.dataset.scope;renderOrders()}));
+document.querySelectorAll('#chips .fchip').forEach(c=>c.addEventListener('click',()=>{filter=c.dataset.f;renderOrders()}));
+$('#q').addEventListener('input',renderOrders);
+let editing=null;
+function openOrder(id){
+  editing=id?orders.find(o=>o.id===id):null; const f=$('#orderForm');
+  $('#omTitle').textContent=editing?'แก้ไขออเดอร์ #'+id:'สร้างออเดอร์ใหม่';
+  f.cust.value=editing?editing.cust:''; f.total.value=editing?editing.total:''; f.items.value=editing?editing.items:''; f.status.value=editing?editing.status:'pending';
+  $('#orderModal').classList.add('show'); setTimeout(()=>f.cust.focus(),50);
+}
+function closeOrder(){$('#orderModal').classList.remove('show')}
+$('#orderModal').addEventListener('click',e=>{if(e.target.id==='orderModal')closeOrder()});
+$('#orderForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  const d={cust:f.cust.value,total:+f.total.value,items:f.items.value,status:f.status.value};
+  if(editing) Object.assign(editing,d); else orders.unshift({id:Math.max(...orders.map(o=>o.id))+1,pay:'transfer',at:Date.now(),...d});
+  closeOrder(); toast(editing?'✅ บันทึกการแก้ไขแล้ว':'🎉 สร้างออเดอร์ใหม่แล้ว');
+  const cur=document.querySelector('.admin-page.on').id.replace('page-',''); cur==='orders'?renderOrders():renderHome();
+});
+
+/* ลูกค้า */
+let custF='all'; const cTest={all:()=>true,vip:c=>c.tier==='VIP',line:c=>c.line,noline:c=>!c.line};
+function renderCust(){
+  $('#custN').textContent=customers.length;
+  document.querySelectorAll('#custTabs .fchip').forEach(b=>{b.classList.toggle('active',b.dataset.c===custF);b.querySelector('.gx-cnt').textContent=customers.filter(cTest[b.dataset.c]).length});
+  const tierSt={VIP:'#F59E0B','ร้านค้าส่ง':'#8B5CF6','ทั่วไป':'#64748B'};
+  $('#custList').innerHTML=customers.map((c,i)=>!cTest[custF](c)?'':`<tr class="gx-row" style="--st:${tierSt[c.tier]||'#64748B'}">
+    <td><div class="gx-namecell">${ava(c.name)}<div><strong>${c.name}</strong>${c.tier==='VIP'?' <span class="tag">VIP</span>':''}<br><small style="color:var(--text-3)">ซื้อ ${3+i*2} ครั้ง</small></div></div></td>
+    <td>${c.tel}</td><td><span class="gx-pill" style="--st:${tierSt[c.tier]||'#64748B'}">${c.tier}</span></td><td style="text-align:right"><strong>฿${fmt(1200+i*1830)}</strong></td>
+    <td><label class="switch" title="ผูก LINE"><input type="checkbox" ${c.line?'checked':''} onchange="customers[${i}].line=this.checked;toast(this.checked?'🔗 ผูก LINE แล้ว':'ยกเลิกการผูก LINE');renderCust()"><span class="slider"></span></label></td></tr>`).join('')
+    ||'<tr class="empty-row"><td colspan="5">ไม่มีลูกค้าในกลุ่มนี้</td></tr>';
+}
+document.querySelectorAll('#custTabs .fchip').forEach(b=>b.addEventListener('click',()=>{custF=b.dataset.c;renderCust()}));
+$('#custForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  customers.unshift({name:f.name.value,tel:f.tel.value,tier:f.tier.value,line:f.line.checked});f.reset();renderCust();toast('👤 เพิ่มลูกค้าเรียบร้อย');
+  const first=$('#custList').firstElementChild; if(first) first.classList.add('gx-bump');});
+
+/* สินค้า */
+function renderProds(){
+  $('#prods').innerHTML=products.map((p,i)=>`<div class="prod exec-card gx-card ${p.on?'':'off'}"><div class="prod-img">${p.ico}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="prod-name">${p.name}</div><div class="prod-price">฿${p.price}</div></div>
+    <label class="switch" title="เปิด/ปิดการขาย"><input type="checkbox" ${p.on?'checked':''} onchange="toggleProd(${i},this.checked)"><span class="slider"></span></label></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:12px;color:var(--text-3)">สต็อก</span>
+    <div class="qty"><button onclick="stock(${i},-1)">−</button><b data-countup id="stk${i}" style="min-width:28px;text-align:center;color:${p.stock<5?'var(--b)':'var(--text)'}">${p.stock}</b><button onclick="stock(${i},1)">＋</button></div></div></div>`).join('');
+}
+function toggleProd(i,on){products[i].on=on;document.querySelectorAll('.prod')[i].classList.toggle('off',!on);toast(on?'🟢 เปิดขาย '+products[i].name:'⚪ ปิดขาย '+products[i].name)}
+function stock(i,d){products[i].stock=Math.max(0,products[i].stock+d);const el=$('#stk'+i);el.textContent=products[i].stock;el.style.color=products[i].stock<5?'var(--b)':'var(--text)'}
+
+/* ตั้งค่า */
+document.querySelectorAll('[data-set]').forEach(c=>c.addEventListener('change',()=>toast((c.checked?'เปิด ':'ปิด ')+c.dataset.set)));
+const dt=$('#darkToggle'); dt.checked=document.documentElement.dataset.theme==='dark';
+dt.addEventListener('change',()=>gxTheme.setTheme(dt.checked?'dark':'light'));
+new MutationObserver(()=>{dt.checked=document.documentElement.dataset.theme==='dark'; if(salesChart&&$('#page-home').classList.contains('on')) drawCharts(); renderStylesSel();})
+  .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-bento','data-table','data-look','style']});
+$('#shopForm').addEventListener('submit',e=>{e.preventDefault();toast('💾 บันทึกการตั้งค่าร้านแล้ว')});
+
+/* เลือกสไตล์ */
+function renderStyles(){
+  $('#swBig').innerHTML=gxTheme.brands.map(b=>`<button class="sw-tile" data-brand="${b.id}" style="background:linear-gradient(135deg,${b.hex},color-mix(in oklab,${b.hex} 60%,black))">${b.name}<code>var(--${b.id})</code></button>`).join('');
+  $('#swBig').querySelectorAll('.sw-tile').forEach(t=>t.onclick=()=>{gxTheme.setBrand(t.dataset.brand);toast('🎨 เปลี่ยนเป็น '+t.textContent.split('var')[0])});
+  renderStylesSel();
+}
+function renderStylesSel(){
+  let brand; try{brand=localStorage.getItem('gx-brand')}catch(e){} brand=brand||'ruby';
+  let fx; try{fx=localStorage.getItem('gx-fx')}catch(e){} fx=fx||'1';
+  document.querySelectorAll('#swBig .sw-tile').forEach(t=>t.classList.toggle('on',t.dataset.brand===brand));
+  document.querySelectorAll('#galBento .gal-card').forEach(c=>c.classList.toggle('on',c.dataset.bento===document.documentElement.dataset.bento));
+  document.querySelectorAll('#galLook .gal-card').forEach(c=>c.addEventListener('click',()=>{gxTheme.setLook(c.dataset.look);renderStylesSel();toast(c.dataset.look==='formal'?'🏛️ เปลี่ยนเป็นลุคทางการ':'🧊 เปลี่ยนเป็นลุคกระจก')}));
+document.querySelectorAll('#galTable .gal-card').forEach(c=>c.addEventListener('click',()=>{gxTheme.setTable(c.dataset.table);renderStylesSel();toast('📋 ตารางแบบ '+c.dataset.table+' — ลองเปิดหน้าออเดอร์ดู')}));
+document.querySelectorAll('#galFx .gal-card').forEach(c=>c.classList.toggle('on',c.dataset.fx===fx));
+  document.querySelectorAll('#galTable .gal-card').forEach(c=>c.classList.toggle('on',c.dataset.table===document.documentElement.dataset.table));
+  document.querySelectorAll('#galLook .gal-card').forEach(c=>c.classList.toggle('on',c.dataset.look===document.documentElement.dataset.look));
+}
+document.querySelectorAll('#galBento .gal-card').forEach(c=>c.addEventListener('click',()=>{gxTheme.setBento(c.dataset.bento);toast('🍱 Bento แบบ '+c.dataset.bento+' — กลับไปดูหน้าหลักได้เลย')}));
+document.querySelectorAll('#galFx .gal-card').forEach(c=>c.addEventListener('click',()=>{gxTheme.setFx(c.dataset.fx);renderStylesSel();toast('✨ เอฟเฟค: '+c.querySelector('h5').firstChild.textContent.trim())}));
+
+function refreshDemo(){orders.forEach(o=>{if(Math.random()<.25)o.total+=Math.round(Math.random()*300)});renderHome();toast('⟳ อัปเดตข้อมูลแล้ว')}
+setTimeout(renderHome,250);
+</script>
+</body>
+</html>
